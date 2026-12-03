@@ -84,28 +84,24 @@ Ursprünglich sollten nur aktive Risiken untersucht werden, weil sie am vollstä
 Von den aktiven Risiken ist jedoch nur ein geringer Anteil mit belastbaren Kontrollen vorhanden.
 Für den Vergleich in dieser Arbeit wollte ich mehr Risiken untersuchen.
 Deshalb wurde die Population in Absprache mit dem Betreuer im Unternehmen um die geschlossenen Risiken erweitert.
-Untersucht werden also alle Risiken mit dem Status aktiv oder geschlossen.
+Untersucht werden also alle Risiken mit dem Status Active oder Closed.
 Für die Bewertung werden davon nur die Risiken verwendet, denen mindestens eine Kontrollfamilie zugeordnet ist.
 Nur bei diesen Risiken lässt sich prüfen, ob eine Empfehlung zutrifft.
-Insgesamt umfasst die Population \todo{Anzahl} Risiken, von denen \todo{Anzahl} mindestens eine Kontrollfamilie haben.
+Insgesamt umfasst die Population 1.480 Risiken, von denen 270 mindestens eine Kontrollfamilie haben.
 
-Der Status selbst wird nicht als Attribut verwendet.
-Ein neues Risiko, für das eine Empfehlung gebraucht wird, befindet sich noch im Entwurf.
-Der Status würde also im Einsatz keine Information über das Risiko liefern.
+Der Status selbst wird nicht als Attribut verwendet, da die Kontrolle selbst unabhängig vom Status zugeordnet wird.
 
-\subsection{Risk Responses als zusätzliche Attribute}
-\label{subsec:responses}
+\subsection{Risk Responses als zusätzliche Attribute}\label{subsec:responses}
 Zu einem Risiko können mehrere Risk Responses erfasst sein.
-Damit sie in den Vergleich eingehen können, werden sie je Risiko zu einer Zeile zusammengefasst.
-Für jedes Risiko wird gezählt, wie viele Responses es hat.
+Da das Skript zum laden der Daten nur mit 1:1 Beziehungen umgehen kann, wurden die $n$ Responses pro Risiko zu einer Zeile zusammengefasst.
+Dafür wird als erstes gezählt, wie viele Responses jedes Risiko hat.
 Für kategoriale Angaben wie die Art der Response wird der häufigste Wert übernommen.
 Für numerische Angaben wie die Wirksamkeit werden das Maximum und der Mittelwert berechnet.
+Dadurch lässt sich ein zusammengefaster Wert für jedes betrachtete Attribut der Responses bilden.
 Diese neuen Spalten werden an die Attribute der Risiken angehängt.
-Risiken ohne Response erhalten die Anzahl null, die übrigen Spalten bleiben bei ihnen leer.
-Danach werden die neuen Spalten genauso behandelt wie alle anderen Attribute.
+Bei Risiken ohne Response bleiben die Spalten leer.
 
-\subsection{Vorfilter}
-\label{subsec:vorfilter}
+\subsection{Vorfilter}\label{subsec:vorfilter}
 Der Vorfilter bereitet die Attribute auf und entfernt solche, die sich nicht für einen Vergleich eignen.
 Er arbeitet ohne die Zielgröße, die Kontrollen spielen bei ihm also keine Rolle.
 Er besteht aus vier Schritten, die nacheinander ausgeführt werden.
@@ -116,7 +112,7 @@ Leere Zeichenketten gelten danach als fehlender Wert.
 So werden zum Beispiel \enquote{High} und \enquote{High~} nicht als zwei verschiedene Werte gezählt.
 
 Im zweiten Schritt werden die Freitextfelder in Kategorien überführt.
-Freitexte wie Name, Beschreibung oder Ursache eines Risikos lassen sich nicht direkt mit der Gower-Distanz vergleichen.
+Freitexte wie name, description oder condition eines Risikos lassen sich nicht direkt mit der Gower-Distanz vergleichen.
 Zwei Texte sind fast nie wörtlich gleich, auch wenn sie dasselbe beschreiben.
 Deshalb werden ähnliche Texte zu Gruppen zusammengefasst, und jede Gruppe wird zu einer Kategorie.
 Dazu werden die Texte zunächst in Kleinbuchstaben umgewandelt und von Satzzeichen befreit.
@@ -130,12 +126,13 @@ Ein leerer Text wird zu einem fehlenden Wert.
 
 Die Kategorien werden einmal für alle aktiven und geschlossenen Risiken gebildet.
 Dazu gehören auch Risiken ohne Kontrollen, die erst danach für die Bewertung aussortiert werden.
-Für die Kategorien werden nur die Texte benötigt, nicht die Kontrollen, und mehr Texte führen zu stabileren Gruppen.
+Für die Kategorien werden alle Freitexte mit Ausnahme der Kontrollen berücksichtigt.
+Die größere Anzahl an Texten soll hiermit zu stabileren Gruppen führen.
 Die Kategorien entstehen damit vor der Aufteilung in Trainings- und Testdaten.
 Auch die Texte der Risiken, die später als Testrisiken dienen, bestimmen also mit, welche Wörter berücksichtigt werden und wie die Gruppen aussehen.
 Im echten Einsatz wäre ein neues Risiko an der Bildung der Gruppen nicht beteiligt gewesen.
 Die Ergebnisse können dadurch etwas zu günstig ausfallen.
-Diese Einschränkung wird bewusst in Kauf genommen, da dabei nur Texte und keine Kontrollen der Testrisiken verwendet werden.
+Diese Einschränkung wird bewusst in Kauf genommen, da dies ein größerer Eingriff in die Pipeline-Struktur wäre und diese Gruppenbildung nicht auf den Kontrollen selbst beruht.
 
 Im dritten Schritt werden ordinale Attribute in Zahlen umgewandelt.
 Einige Attribute haben eine natürliche Reihenfolge, etwa die Stufen niedrig, mittel und hoch.
@@ -155,7 +152,8 @@ Danach werden Attribute entfernt, die bei mehr als 95\,\% der Risiken leer sind.
 Zuletzt werden Attribute entfernt, bei denen mehr als 90\,\% der ausgefüllten Werte verschieden sind.
 Ein solches Attribut verhält sich fast wie eine Kennung, sodass kaum zwei Risiken denselben Wert teilen.
 Für jedes Attribut wird festgehalten, ob es behalten wurde und nach welcher Regel es andernfalls entfernt wurde.
-Von \todo{Anzahl} Attributen bleiben nach dem Vorfilter \todo{Anzahl} übrig.
+Von 60 Attributen, welche ich nach persönlicher Einschätzung in die Auswahl genommen habe, bleiben nach dem Vorfilter 57 übrig.
+\todo[Attr]{Erklärung fehlt noch}
 
 \subsection{Kontrollfamilien als Zielgröße}\label{subsec:familien}
 Die Kontrollen im Register sind keine Einträge aus einem festen Katalog.
@@ -166,7 +164,7 @@ Deshalb werden gleichartige Kontrollen zu Kontrollfamilien zusammengefasst.
 Einen ähnlichen Weg gehen Lo und Chen, die statt einzelner Kontrollen Kontrollfamilien als Kriterien verwenden~\cite[S.~248--249]{Lo2012}.
 
 Die Einträge im Register haben drei Formen.
-Ein Teil besteht aus einem Code und einem beschreibenden Text, zum Beispiel \enquote{AB1 - Beschreibung der Kontrolle}.
+Ein Teil besteht aus einem Code und einem beschreibenden Text, zum Beispiel \enquote{AB1 - Beschreibung der Kontrolle}. %chktex 8
 Ein anderer Teil ist reiner Freitext ohne Code.
 Der Rest besteht nur aus einem Code ohne Text.
 Bevor die Familien gebildet werden, wird für jeden Eintrag ein Text bestimmt, der ihn beschreibt.
@@ -174,7 +172,7 @@ Bei Einträgen mit Code und Text wird der ganze Eintrag verwendet.
 Freitexte werden unverändert übernommen.
 Bei reinen Codes wird nachgeschlagen, welcher Text an anderer Stelle zu diesem Code eingetragen ist.
 Gibt es mehrere Texte zu einem Code, wird der häufigste genommen.
-Kleine Abweichungen in den Codes, etwa ein O statt einer Null, werden vorher über eine von Hand geprüfte Liste korrigiert.
+Kleine Abweichungen in den Codes, etwa ein O statt einer Null, werden vorher über eine manuell geprüfte Liste korrigiert.
 
 Die so gewonnenen Texte werden wie die Freitextfelder vereinheitlicht, mit TF-IDF dargestellt und mit k-Means gruppiert.
 Die Anzahl der Gruppen wird zwischen fünf und fünfzehn über die Silhouette gewählt.
@@ -188,10 +186,10 @@ Kontrollen ohne Familie zählen nicht als Label.
 Aus den Familien entsteht die Zielgröße $Y$ (Definition~\ref{def:ziel}).
 Für jedes Risiko wird festgehalten, welche Familien ihm über seine Kontrollen zugeordnet sind.
 Ein Risiko kann dabei mehrere Familien haben.
-Insgesamt ergeben sich \todo{Anzahl} Kontrollfamilien.
+Insgesamt ergeben sich 15 Kontrollfamilien.
 
 Wie die Freitextkategorien werden auch die Familien einmal auf allen Daten gebildet.
-Dafür wird nur die Seite der Kontrollen verwendet, kein Attribut der Risiken.
+Dafür werden ausschließlich Kontrollen verwendet und keine anderen Attribute der Risiken.
 Die Familien legen fest, was überhaupt empfohlen werden kann, ähnlich wie ein Katalog.
 Würden sie in jedem Durchgang neu gebildet, gäbe es in jedem Durchgang andere Familien.
 Die Ergebnisse der Durchgänge wären dann nicht miteinander vergleichbar.
@@ -254,14 +252,16 @@ Die Aufteilung folgt dem Prinzip der Kreuzvalidierung.
 Die Risiken werden in fünf etwa gleich große Teile zerlegt.
 In jedem Durchgang dient ein Teil als Testmenge und die übrigen vier Teile als Trainingsmenge.
 Über die fünf Durchgänge hinweg ist so jedes Risiko genau einmal ein Testrisiko.
-Das ist bei der geringen Zahl an Risiken wichtig.
-Würde man einen festen Teil nur zum Testen zurückhalten, könnte er nicht zum Training beitragen, und die Bewertung würde nur auf wenigen Risiken beruhen.
+Diese Umsetzung hat den Vorteil, dass ich aus der vollen Datenmenge lernen kann, ohne dass die Bewertung auf denselben Risiken beruht, die zum Lernen verwendet wurden.
+Würde man einen festen Teil nur zum Testen zurückhalten, könnte er nicht zum Training beitragen.
+Dies wollte ich vermeiden, da die Datenmenge ohnehin schon recht klein ist.
 
 Die Kontrollfamilien kommen sehr unterschiedlich häufig vor.
 Bei einer rein zufälligen Aufteilung könnte eine seltene Familie in einem Durchgang ganz im Training fehlen oder ganz in der Testmenge landen.
 Deshalb wird die Aufteilung nach den Familien stratifiziert.
 Jeder Teil soll also möglichst denselben Anteil jeder Familie enthalten wie die gesamte Population.
 Da einem Risiko mehrere Familien zugeordnet sein können, wird dafür ein Verfahren verwendet, das mehrere Labels gleichzeitig berücksichtigt.
+\todo[multiLabel]{genaue Beschreibung der Aufteilung fehlt noch}
 
 \subsection{Ablauf eines Durchgangs}\label{subsec:durchgang}
 In jedem Durchgang durchläuft die innere Pipeline fünf Schritte (Algorithmus~\ref{alg:protokoll}).
@@ -272,27 +272,27 @@ Im dritten Schritt wird die Entwurfsphase simuliert, indem ein Teil der Attribut
 Diese Maskierung wird je Rate einmal für den ganzen Durchgang erzeugt.
 Alle Selektoren und Methoden erhalten also dieselben unvollständigen Testrisiken.
 Im vierten Schritt erzeugt jedes Modell für jedes Testrisiko eine Empfehlung $\hat{R}_r$ mit $k = 3$ Kontrollfamilien.
-Im fünften Schritt werden die Empfehlungen mit den tatsächlichen Familien $Y_r$ verglichen und bewertet (Abschnitt~\ref{sec:bewertung-grundlagen}).
+Im fünften Schritt werden die Empfehlungen mit den tatsächlichen Familien $Y_r$ verglichen und bewertet (Abschnitt \todo[abschnitt]{kommt noch}).
 
 \begin{algorithm}[htbp]
 \caption[Evaluationsprotokoll]{Evaluationsprotokoll über alle Durchgänge}\label{alg:protokoll}
 \begin{algorithmic}[1]
 \REQUIRE{} vorgefilterte Attribute $X$, Familienmatrix $Y$, Durchgangszuordnung $d$,
   Selektoren $\mathcal{S}$, Methoden $\mathcal{M}$, Maskierungsraten $\mathcal{Q}$, $k$
-\ENSURE{} Ergebniszeilen im Langformat
-\FOR{$t \leftarrow 0$ \MYTO{} 4}
-  \STATE{} $(X^{tr}, Y^{tr}, X^{te}, Y^{te}) \leftarrow$ \MYCALL{TrainTest}{$X$, $Y$, $d$, $t$}
+\ENSURE{} Metriken je Durchgang, Selektor, Methode und Rate
+\FOR{$t = 0$ \MYTO{} 4}
+  \STATE{} $(X^{tr}, Y^{tr}, X^{te}, Y^{te}) =$ \MYCALL{TrainTest}{$X$, $Y$, $d$, $t$}
   \FORALL{$s \in \mathcal{S}$}
-    \STATE{} $(A_s, w_s) \leftarrow s{.}$\MYCALL{select}{$X^{tr}$, $Y^{tr}$} \ \algorithmiccomment{sieht nur das Training}
+    \STATE{} $(A_s, w_s) = s{.}$\MYCALL{select}{$X^{tr}$, $Y^{tr}$} \ \algorithmiccomment{sieht nur das Training}
     \FORALL{$m \in \mathcal{M}$}
-      \STATE{} $\mu_{s,m} \leftarrow$ neues Modell $m$; $\mu_{s,m}{.}$\MYCALL{fit}{$X^{tr}[A_s]$, $Y^{tr}$, $w_s$}
+      \STATE{} $\mu_{s,m} =$ neues Modell $m$; $\mu_{s,m}{.}$\MYCALL{fit}{$X^{tr}[A_s]$, $Y^{tr}$, $w_s$}
     \ENDFOR{}
   \ENDFOR{}
   \FORALL{$q \in \mathcal{Q}$}
-    \STATE{} $\tilde{X}_q \leftarrow$ \MYCALL{mask}{$X^{te}$, $q$, $\mathit{seed}+t$} \ \algorithmiccomment{gleich für alle $s$, $m$}
+    \STATE{} $\tilde{X}_q =$ \MYCALL{mask}{$X^{te}$, $q$, $\mathit{seed}+t$} \ \algorithmiccomment{gleich für alle $s$, $m$}
   \ENDFOR{}
   \FORALL{$s \in \mathcal{S}$, $m \in \mathcal{M}$, $q \in \mathcal{Q}$}
-    \STATE{} $\hat{R} \leftarrow \mu_{s,m}{.}$\MYCALL{recommend}{$\tilde{X}_q[A_s]$, $k$} \ \algorithmiccomment{nie $Y^{te}$}
+    \STATE{} $\hat{R} = \mu_{s,m}{.}$\MYCALL{recommend}{$\tilde{X}_q[A_s]$, $k$} \ \algorithmiccomment{nie $Y^{te}$}
     \STATE{} schreibe Zeilen $(t, s, m, q$, \MYCALL{Evaluate}{$\hat{R}$, $Y^{te}$}$)$
   \ENDFOR{}
 \ENDFOR{}
@@ -311,7 +311,7 @@ Die Familien der Testrisiken werden erst im letzten Schritt für die Bewertung v
 
 Diese Regeln werden auf zwei Wegen abgesichert.
 Vor jedem Schritt prüft die Pipeline selbst, ob die nötigen Bedingungen erfüllt sind.
-So bricht sie zum Beispiel ab, wenn sich Trainings- und Testmenge überschneiden.
+So bricht sie ab, wenn sich Trainings- und Testmenge überschneiden.
 Zusätzlich gibt es einen automatisierten Test mit einem sogenannten Spion.
 Das ist ein Selektor beziehungsweise eine Methode, die nichts berechnet, sondern nur aufzeichnet, welche Risiken und Daten sie erhält.
 Der Test schlägt fehl, sobald ein Testrisiko bei der Selektion oder beim Training ankommt oder beim Empfehlen Familien der Testrisiken übergeben werden.
@@ -344,7 +344,6 @@ Der zweite Selektor heißt \code{grande} und bestimmt die Gewichte aus den Daten
 Dafür lernt er, welche Attribute helfen, die Kontrollfamilien eines Risikos vorherzusagen.
 Als Lernverfahren wird GRANDE verwendet.
 GRANDE lernt ein Ensemble aus Entscheidungsbäumen, deren Parameter gemeinsam per Gradientenabstieg optimiert werden~\cite[S.~1--3]{marton2024grande}.
-Baumbasierte Verfahren eignen sich gut für tabellarische Daten mit gemischten Attributtypen~\cite[S.~1]{marton2024grande}.
 
 Da ein Risiko mehrere Kontrollfamilien haben kann, wird für jede Familie ein eigenes Modell trainiert.
 Jedes dieser Modelle beantwortet nur die Frage, ob ein Risiko die jeweilige Familie hat oder nicht.
@@ -358,7 +357,7 @@ Attribute, die im Lernteil bei allen Risiken denselben Wert haben, werden für G
 Fehlende Werte in numerischen Attributen werden mit dem Median des Lernteils aufgefüllt.
 Kategoriale Attribute werden GRANDE als solche übergeben, und GRANDE kodiert sie selbst.
 Die Einstellungen von GRANDE entsprechen den Standardwerten des TabArena-Benchmarks.
-Aus Gründen der Laufzeit wurden einige davon verkleinert, etwa die Anzahl der Bäume von 1024 auf 256.
+Aus Gründen der Laufzeit wurden einige davon verkleinert, wie die Anzahl der Bäume von 1024 auf 256.
 
 Wie wichtig ein Attribut ist, wird anschließend mit der Permutation Importance gemessen.
 Dafür werden die Werte eines Attributs in den Validierungsdaten zufällig vertauscht.
@@ -380,11 +379,13 @@ GRANDE nutzt dieselben Validierungsdaten auch, um das Training rechtzeitig zu be
 Die Wichtigkeit wird also auf Daten gemessen, die das Training bereits beeinflusst haben.
 Es handelt sich dabei aber ausschließlich um Trainingsrisiken des jeweiligen Durchgangs.
 Da die Gewichte in jedem Durchgang neu bestimmt werden, wird zusätzlich ausgewertet, wie stark sie sich zwischen den Durchgängen unterscheiden.
+\todo[grande]{genauer beschreiben}
 
 \subsection{Empfehlungsmethoden}\label{sec:methoden}
 Verglichen werden vier Methoden.
 Alle erhalten dieselben Trainingsrisiken und geben für jedes Testrisiko die drei Kontrollfamilien mit der höchsten Einschätzung aus.
 Bei gleicher Einschätzung entscheidet der Name der Familie über die Reihenfolge.
+\todo[trennung]{Name nur damit die Aufteilung nicht zufällig ist. Weiter ausholen/bearbeiten}
 
 \subsubsection*{Baseline}
 Die Baseline beachtet die Attribute eines Risikos gar nicht.
@@ -405,7 +406,7 @@ Gibt es kein gemeinsam ausgefülltes Attribut mit einem Gewicht über null, ist 
 Die beiden Risiken gelten dann als völlig unähnlich.
 
 \subsubsection*{Nächste Nachbarn}
-Die Methode \code{knn\_gower} sucht zu einem Testrisiko die fünf Trainingsrisiken mit der kleinsten Distanz.
+Zu einem Testrisiko sucht \code{knn\_gower} die fünf Trainingsrisiken mit der kleinsten Distanz.
 Haben zwei Trainingsrisiken dieselbe Distanz, entscheidet ihre Kennung.
 Nur Nachbarn mit einer Distanz unter eins stimmen ab, denn bei Distanz eins gibt es keine gemeinsame Information.
 Die Einschätzung einer Familie ist der Anteil dieser fünf Nachbarn, die die Familie haben.
@@ -435,6 +436,7 @@ Ein Testrisiko wird der Gruppe zugeordnet, deren Medoid ihm am nächsten liegt.
 Die Einschätzung einer Familie ist ihr Anteil unter den Mitgliedern dieser Gruppe.
 Ist ein Testrisiko von allen Trainingsrisiken maximal weit entfernt, wird wieder die Baseline verwendet.
 Als Alternative zu k-Medoids ist ein hierarchisches Verfahren umgesetzt, das in dieser Arbeit aber nicht verwendet wird.
+\todo[clustering]{genauer erklären}
 
 \subsubsection*{Ähnlichkeit über GRANDE}
 Die Methode \code{grande\_similarity} ersetzt die Gower-Distanz durch ein anderes Maß für Ähnlichkeit.
@@ -463,13 +465,13 @@ Dieser Vorgang heißt Maskierung.
 
 Untersucht werden vier Raten, nämlich 0, 20, 40 und 60\,\%.
 Die Rate bezieht sich auf die Attribute, die bei einem Risiko tatsächlich ausgefüllt sind.
-Hat ein Risiko zum Beispiel zehn ausgefüllte Attribute, werden bei einer Rate von 40\,\% vier davon zufällig geleert.
+Hat ein Risiko beispielsweise zehn ausgefüllte Attribute, werden bei einer Rate von 40\,\% vier davon zufällig geleert.
 Bereits leere Attribute zählen dabei nicht mit.
 Bei einer Rate von null bleiben die Testrisiken unverändert.
 
 Maskiert werden nur die Testrisiken, die Trainingsmenge bleibt immer vollständig.
 Die Maske wird je Durchgang und Rate einmal für alle Testrisiken erzeugt.
-Alle Selektoren und Methoden erhalten also genau dieselben unvollständigen Risiken.
+Alle Methoden erhalten also genau dieselben unvollständigen Risiken.
 Unterschiede in den Ergebnissen lassen sich dadurch auf die Verfahren zurückführen und nicht auf eine andere Maske.
 Für jeden Durchgang wird ein eigener, fester Startwert verwendet, sodass sich die Masken wiederholen lassen.
 
