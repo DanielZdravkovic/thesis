@@ -4,227 +4,215 @@
 
 \section{Security Risk Management und Kontrollen}\label{sec:grundlagen-risk}
 \subsection{Risiko und Risikomanagementprozess}
-Einen allgemeinen Rahmen für den Umgang mit Risiken in Organisationen gibt die internationale Norm ISO~31000 vor~\cite{iso31000}.
+Die internationale Norm ISO~31000 gibt einen allgemeinen Rahmen für den Umgang mit Risiken in Organisationen vor~\cite{iso31000}.
 Sie definiert ein \emph{Risiko} als \enquote{Auswirkung von Unsicherheit auf Ziele}~\cite[S.~7]{iso31000}.
-Beschrieben wird ein Risiko üblicherweise über seine Ursachen, die möglichen Ereignisse, deren Auswirkungen und die Eintrittswahrscheinlichkeit~\cite[S.~7]{iso31000}.
-Darauf aufbauend versteht die Norm unter \emph{Risikomanagement} die koordinierten Aktivitäten, mit denen eine Organisation in Bezug auf Risiken gelenkt und gesteuert wird~\cite[S.~7]{iso31000}.
+Ein Risiko wird üblicherweise über seine Ursachen, die möglichen Ereignisse, deren Auswirkungen und die Eintrittswahrscheinlichkeit dargestellt~\cite[S.~7]{iso31000}.
+Die Norm versteht unter \emph{Risikomanagement} die koordinierten Aktivitäten, mit denen eine Organisation in Bezug auf Risiken gelenkt und gesteuert wird~\cite[S.~7]{iso31000}.
 
-Wie Risikomanagement konkret abläuft, beschreibt die Norm als Prozess~\cite[S.~16--23]{iso31000}.
-Nach dem Festlegen von Anwendungsbereich, Kontext und Risikokriterien folgt die \emph{Risikobeurteilung}, die sich in Risikoidentifikation, Risikoanalyse und Risikobewertung gliedert.
-Anschließend werden in der \emph{Risikobehandlung} geeignete Maßnahmen ausgewählt und umgesetzt.
-Den gesamten Ablauf begleiten Kommunikation und Konsultation, Überwachung und Überprüfung sowie das Aufzeichnen und Berichten der Ergebnisse.
-Auch wenn die Schritte meist nacheinander dargestellt werden, verläuft der Prozess in der Praxis iterativ~\cite[S.~17]{iso31000}.
+Die Norm beschreibt das Risikomanagement als Prozess~\cite[S.~16]{iso31000}.
+Zu Beginn werden Anwendungsbereich, Kontext und Risikokriterien festgelegt~\cite[S.~17--18]{iso31000}.
+Danach folgt die \emph{Risikobeurteilung}.
+Diese besteht aus der Identifikation, Analyse und Bewertung von Risiken~\cite[S.~19]{iso31000}.
+In der \emph{Risikobehandlung} werden anschließend passende Maßnahmen ausgewählt und umgesetzt~\cite[S.~21]{iso31000}.
+Kommunikation und Konsultation sowie Überwachung und Überprüfung finden in allen Schritten des Prozesses statt~\cite[S.~17, 23]{iso31000}.
+Der Prozess und seine Ergebnisse werden zudem dokumentiert und berichtet~\cite[S.~23]{iso31000}.
+Die Schritte werden zwar meist nacheinander dargestellt, in der Praxis wird der Prozess jedoch mehrfach durchlaufen~\cite[S.~17]{iso31000}.
 
-ISO~31000 ist bewusst allgemein gehalten und auf jede Art von Risiko anwendbar.
-Für den Bereich der Informationssicherheit konkretisiert die Norm ISO/IEC~27005 diesen Prozess und stimmt ihn mit den Anforderungen an ein Informationssicherheitsmanagementsystem nach ISO/IEC~27001 ab\cite[S.~7, 15]{iso27005}.
+ISO~31000 ist bewusst allgemein gehalten und lässt sich auf jede Art von Risiko anwenden.
+Für die Informationssicherheit konkretisiert die Norm ISO/IEC~27005 diesen Prozess.
+Sie stimmt ihn außerdem mit den Anforderungen an ein Informationssicherheitsmanagementsystem nach ISO/IEC~27001 ab~\cite[S.~7, 15]{iso27005}.
 Das Management von Informationssicherheitsrisiken nach diesem Vorgehen wird im Folgenden als \emph{Security Risk Management} bezeichnet.
 
 \subsection{Risk Register}\label{subsec:risk_register}
-Sowohl ISO~31000 als auch ISO/IEC~27001 verlangen, dass die Ergebnisse der Risikobeurteilung und -behandlung dokumentiert werden~\cites[S.~23]{iso31000}[S.~10--11]{iso27001}.
+Sowohl ISO~31000 als auch ISO/IEC~27001 verlangen, dass die Ergebnisse der Risikoanalyse und -bewertung dokumentiert werden~\cites[S.~23]{iso31000}[S.~10--11]{iso27001}.
 Eine bestimmte Form der Dokumentation schreiben die Normen jedoch nicht vor.
-In der Praxis werden diese Informationen häufig in einem \emph{Risk Register} festgehalten, einem zentralen Verzeichnis, in dem Risikoinformationen über alle Prozessschritte hinweg und über die Zeit gesammelt werden~\cite[S.~1]{nistir8286}.
+In der Praxis werden diese Informationen häufig in einem sogenannten \emph{Risk Register} festgehalten.
+Dabei handelt es sich um ein zentrales Verzeichnis, in dem Informationen zu Risiken über alle Schritte des Prozesses und über die Zeit gesammelt werden~\cite[S.~1]{nistir8286}.
 Jedes Risiko wird darin als Eintrag mit festen Attributen erfasst.
-Typisch sind eine Beschreibung, eine Kategorie, die Wahrscheinlichkeit und Auswirkung, die geplante Risikobehandlung, der Risikoeigentümer und der Status~\cite[S.~12--13]{nistir8286}.
-Da das Register konsistent und iterativ genutzt wird und nach jeder Überprüfung ein neuer Zyklus beginnt~\cites[S.~13]{nistir8286}[S.~48]{iso27005}, enthält es neben aktuellen auch bereits bewertete Risiken mit ihren Maßnahmen.
+Typische Attribute sind eine Beschreibung, eine Kategorie, Wahrscheinlichkeit und Auswirkung, die geplante Behandlung, der Risikoeigentümer und der Status~\cite[S.~12--13]{nistir8286}.
+Das Register wird fortlaufend genutzt und nach jeder Überprüfung beginnt ein neuer Zyklus~\cites[S.~13]{nistir8286}[S.~17]{iso27005}.
+Daher enthält es neben aktuellen Risiken auch bereits bewertete und mit Maßnahmen versehene Risiken.
+
+\todo[Attribute]{Attribute definieren in einem eigenen Abschnitt}
 
 \subsection{Kontrollen und Kontrollkataloge}\label{subsec:kontrollen}
 Die Maßnahmen, mit denen ein Risiko behandelt wird, werden als \emph{Kontrollen} (engl.~\emph{controls}) bezeichnet.
 ISO~31000 definiert eine Kontrolle als Maßnahme, die ein Risiko beibehält oder verändert.
-Dazu zählen Prozesse, Grundsätze, Instrumente und Verfahren ebenso wie andere Bedingungen oder Aktionen mit dieser Wirkung~\cite[S.~9]{iso31000}.\footnote{Die deutschen Normfassungen übersetzen \emph{control} mit \enquote{Steuerung} bzw.~\enquote{Informationssicherheitsmaßnahme}~\cites[S.~9]{iso31000}[S.~18]{iso27001}. In dieser Arbeit wird der in der Praxis übliche Begriff \enquote{Kontrolle} verwendet.}
+Dazu zählen Prozesse, Grundsätze, Instrumente und Verfahren, aber auch andere Bedingungen oder Aktionen mit dieser Wirkung~\cite[S.~9]{iso31000}.\footnote{Die deutschen Normfassungen übersetzen \emph{control} mit \enquote{Steuerung} bzw.~\enquote{Informationssicherheitsmaßnahme}~\cites[S.~9]{iso31000}[S.~18]{iso27001}. In dieser Arbeit wird der in der Praxis übliche Begriff \enquote{Kontrolle} verwendet.}
 Für jedes Risiko, das behandelt werden muss, sollten eine oder mehrere Kontrollen festgelegt werden~\cite[S.~35]{iso27005}.
 
 Als Orientierung dienen \emph{Kontrollkataloge}.
-ISO/IEC~27001 enthält in Anhang~A 93 Kontrollen, die in vier Themen gegliedert sind: organisatorische, personenbezogene, physische und technologische Kontrollen~\cite[S.~18--26]{iso27001}.
-Organisationen müssen die von ihnen festgelegten Kontrollen mit diesem Katalog abgleichen, um sicherzustellen, dass keine notwendige Kontrolle fehlt~\cite[S.~11]{iso27001}.
-Der Katalog ist jedoch nicht abschließend und Organisationen können eigene Kontrollen definieren, deren Wortlaut möglichst genau beschreiben sollte, was die Kontrolle bewirkt~\cites[S.~11]{iso27001}[S.~35]{iso27005}.
+ISO/IEC~27001 enthält in Anhang~A 93 Kontrollen.
+Diese sind in vier Themen gegliedert, nämlich organisatorische, personenbezogene, physische und technologische Kontrollen~\cite[S.~18--26]{iso27001}.
+Organisationen müssen ihre eigenen Kontrollen mit diesem Katalog abgleichen, damit keine notwendige Kontrolle fehlt~\cite[S.~11]{iso27001}.
+Der Katalog ist jedoch nicht abschließend.
+Organisationen können eigene Kontrollen festlegen, deren Wortlaut möglichst genau beschreiben sollte, welche Wirkung die Kontrolle haben soll~\cites[S.~11]{iso27001}[S.~35]{iso27005}.
 
 Einen anderen Ansatz verfolgt das NIST Cybersecurity Framework~(CSF)~2.0.
-Statt einzelne Kontrollen vorzugeben, ordnet es angestrebte Cybersicherheitsergebnisse in einer festen Gliederung und verweist für deren Umsetzung auf bestehende Kontrollkataloge~\cite[S.~i, 1]{nistcsf2}.
-Diese Ergebnisse sind hierarchisch in Funktionen, Kategorien und Unterkategorien gegliedert~\cite[S.~3]{nistcsf2}.
+Es gibt keine einzelnen Kontrollen vor, sondern beschreibt angestrebte Ergebnisse der Cybersicherheit in einer festen Gliederung.
+Für die Umsetzung verweist es auf bestehende Kontrollkataloge~\cite[S.~i, 1]{nistcsf2}.
+Die Ergebnisse sind hierarchisch in Funktionen, Kategorien und Unterkategorien gegliedert~\cite[S.~3]{nistcsf2}.
 Auf oberster Ebene unterscheidet das CSF sechs Funktionen: \emph{Govern}, \emph{Identify}, \emph{Protect}, \emph{Detect}, \emph{Respond} und \emph{Recover}~\cite[S.~3--4]{nistcsf2}.
 Darunter liegen 22 Kategorien wie \emph{Risk Assessment} oder \emph{Identity Management, Authentication and Access Control}~\cite[S.~15]{nistcsf2}.
 
-Um Risiken und Kontrollen thematisch zu ordnen, werden Kontrollen häufig zu \emph{Kontrollfamilien} zusammengefasst.
-NIST nennt als Beispiel die Kontrollfamilien aus NIST SP~800~53, anhand derer sich Einträge eines Risk Registers kategorisieren lassen.
-Eine einheitliche Kategorisierung erleichtert den Vergleich von Risiken~\cite[S.~12]{nistir8286}.
-
-\section{Formalisierung}\label{sec:formal}
-\begin{definition}[Risiko und Attribute]\label{def:risiko}
-Ein Risiko $r$ wird durch ein Attributtupel
-\[
-x_r = (x_{r,1}, \ldots, x_{r,m})
-\]
-beschrieben.
-Attribute können kategorial oder nummerisch sein oder Freitexte enthalten.
-Fehlende Werte werden mit $x_{r,j} = \bot$ bezeichnet.
-\end{definition}
-Die Attribute entsprechen den Feldern eines Risk Registers (Abschnitt~\ref{subsec:risk_register}).
-Für den Vergleich von Risiken ist zu beachten, dass insbesondere in der Entwurfsphase einzelne Werte fehlen können und Freitexte zunächst in kategoriale Attribute überführt werden müssen (Kapitel~\ref{cha:methodik}).
-
-\begin{definition}[Kontrollfamilie]\label{def:familie}
-Eine Kontrollfamilie ist eine Gruppe thematisch gleichartiger Kontrollen.
-$F$ bezeichnet die Menge aller Familien.
-\end{definition}
-Die Familien werden in dieser Arbeit aus den Kontrollen des untersuchten Registers abgeleitet (Kapitel~\ref{cha:methodik}).
-
-\begin{definition}[Zielgröße]\label{def:ziel}
-Einem Risiko $r$ können Kontrollen zugeordnet sein. $Y_r \subseteq F$ bezeichnet die Menge der Kontrollfamilien, denen diese Kontrollen angehören.
-Betrachtet werden nur Risiken mit $|Y_r| \geq 1$.
-Für $n$ solcher Risiken ergibt sich die Matrix
-\[
-Y \in {\{0,1\}}^{n \times |F|}
-\]
-\end{definition}
-
-\begin{definition}[Empfehlung]\label{def:empfehlung}
-Eine Methode liefert zu einem Risiko $r$ eine nach der Einschätzung (engl.~\emph{confidence}) absteigend sortierte Liste
-\[
-\hat{R}_r = \big((f_1, c_1), \ldots, (f_k, c_k)\big)
-\]
-mit $f_i \in F$ und $c_i \in [0,1]$.
-Vom Risiko $r$ selbst werden dabei nur die Attribute $x_r$ und nicht $Y_r$ verwendet.
-\end{definition}
-Die Einschätzung $c_i$ gibt an, wie zuverlässig die Empfehlung der Familie $f_i$ eingeschätzt wird.
+In einem Risk Register lassen sich Einträge über eine Risikokategorie nach gemeinsamen Themen ordnen.
+NIST nennt als Beispiel für solche Kategorien die Kontrollfamilien aus NIST SP~800-53, wie \emph{Access Control} oder \emph{Audit and Accountability}~\cite[S.~12]{nistir8286}. % chktex 8
+Eine einheitliche Kategorisierung erleichtert es, Risk Registers miteinander zu vergleichen, wenn Risiken auf Ebene des Unternehmens zusammengeführt werden~\cite[S.~12]{nistir8286}.
 
 \section{Ähnlichkeit gemischter Attribute}\label{sec:aehnlichkeit}
-Die meisten Distanzmaße sind entweder für ausschließlich numerische oder für ausschließlich kategoriale Daten ausgelegt~\cite[S.1--2]{Velden2019}.
-Die Attribute eines Risikos sind jedoch gemischt (Definition~\ref{def:risiko}).
-Ein naheliegender Ausweg besteht darin, alle Attribute auf einen gemeisamen Typ zu konvertieren.
-Entweder indem numerische Attribute in Klassen eingeteilt oder kategoriale Attribute numerisch kodiert werden.
-Beide Wege führen jedoch zu Informationsverlust oder lassen die Dimensionen der Daten stark ansteigen~\cites[S.~82--84]{Foss2019}[S.~7]{Tarsitano2011}.
-Stattdessen lassen sich Distanzmaße verwenden, die jeden Attributtypen passend behandeln und die Ergebnisse anschließend zusammenführen~\cite[S.~3]{Velden2019}.
+Die meisten Distanzmaße sind entweder nur für numerische oder nur für kategoriale Daten ausgelegt.
+In der Praxis enthalten viele Datensätze jedoch beide Arten von Attributen~\cite[S.~1--2]{Velden2019}.
+Ein naheliegender Ausweg ist es, alle Attribute in denselben Typ umzuwandeln.
+Dazu können numerische Attribute in Klassen eingeteilt oder kategoriale Attribute als Zahlen kodiert werden.
+Beide Verfahren führen jedoch zu Informationsverlust oder lassen die Zahl der Dimensionen stark ansteigen~\cites[S.~82--84]{Foss2019}[S.~7]{Tarsitano2011}.
+Es lassen sich jedoch auch Distanzmaße verwenden, die jeden Attributtyp passend behandeln und die Ergebnisse anschließend zusammenführen~\cite[S.~3]{Velden2019}.
 
-Ein bekanntes Maß dieser Art geht auf Gower zurück und gilt als Standard für gemischte Daten~\cites[s.~3]{Velden2019}[S.~89]{Foss2019}.
-Für zwei Risiken $r$ und $s$ wird zunächst für jedes Attribut $j$ eine Einzeldistanz $d_j(r,s) \in [0,1]$ bestimmt, die vom Typ des Attributs abhängt.
-Bei kategorialen Attirbuten is sie $0$, wenn die Werte übereinstimmen und sonst $1$.
+Ein bekanntes Maß dieser Art geht auf Gower zurück und gilt als Standard für gemischte Daten~\cites[S.~3]{Velden2019}[S.~89]{Foss2019}.
+Für zwei Objekte $r$ und $s$ wird zuerst für jedes Attribut $j$ eine Einzeldistanz $d_j(r,s) \in [0,1]$ bestimmt.
+Wie sie berechnet wird, hängt vom Typ des Attributs ab.
+Bei kategorialen Attributen ist sie $0$, wenn die Werte gleich sind, und sonst $1$.
 Bei numerischen Attributen wird der Betrag der Differenz durch die Spannweite $R_j$ des Attributs geteilt:
 \[
 d_j(r,s) = \frac{|x_{r,j} - x_{s,j}|}{R_j}.
 \]
 Die Gower-Distanz ist der Mittelwert dieser Einzeldistanzen,
 \[
-d(r,s) = \frac{1}{m} \sum_{j=1}^{m} d_j(r,s)
+d(r,s) = \frac{1}{m} \sum_{j=1}^{m} d_j(r,s),
 \]
 und liegt damit zwischen $0$ und $1$~\cite[S.~4--5]{DOrazio2021}.
 
-Ordinale Attribute, deren Werte eine Reigenfolge besitzen, werden durch ihre Rangposition ersetzt und anschließend wie numerische Attribute behandelt~\cites[S.~5]{DOrazio2021}[S.~9]{Tarsitano2011}.
-Fehlt der Wert eines Attributs bei mindestens einem der beiden Risiken, wird es beim Vergleich ausgelassen.
-Mit
+Ordinale Attribute haben Werte mit einer Reihenfolge.
+Sie werden durch ihre Rangposition ersetzt und danach wie numerische Attribute behandelt~\cites[S.~5]{DOrazio2021}[S.~9]{Tarsitano2011}.
+Fehlt der Wert eines Attributs bei mindestens einem der beiden Objekte, wird das Attribut beim Vergleich ausgelassen.
+Dafür gibt $\delta_j(r,s)$ an, ob das Attribut mitzählt:
 \[
 \delta_j(r,s) =
 \begin{cases}
   0 & \text{falls } x_{r,j} = \bot \text{ oder } x_{s,j} = \bot,\\
-  1 & \text{sonst}
+  1 & \text{sonst.}
 \end{cases}
 \]
-ergibt sich die Distanz als Mittelwert über die gemeinsam vorhandenen Attribute,
+Die Distanz ist dann der Mittelwert über die Attribute, die bei beiden Objekten vorhanden sind~\cites[S.~5--6]{DOrazio2021}[S.~8]{Tarsitano2011}:
 \[
-d(r,s) = \frac{\sum_{j=1}^{m} \delta_j(r,s)\, d_j(r,s)}{\sum_{j=1}^{m} \delta_j(r,s)}
+d(r,s) = \frac{\sum_{j=1}^{m} \delta_j(r,s)\, d_j(r,s)}{\sum_{j=1}^{m} \delta_j(r,s)}.
 \]
-~\cites[S.~5--6]{DOrazio2021}[S.~8]{Tarsitano2011}.
-Haben zwei Risiken kein gemeinsames Attribut, ist die Distanz nicht definiert~\cite[S.~6]{DOrazio2021}.
+Haben zwei Objekte kein gemeinsames Attribut, ist die Distanz nicht definiert~\cite[S.~6]{DOrazio2021}.
 
-Ungewichtet tragen die Attributtypen nicht gleichmäßig zur Gesamtdistanz bei.
-Kategoriale Attribute erreichen bereits bei jeder Abweichung den Höchstwert $1$, numerische dagegen nur bei maximalem Abstand.
+Ohne Gewichte tragen die Attributtypen nicht gleich stark zur Gesamtdistanz bei.
+Kategoriale Attribute erreichen schon bei jeder Abweichung den Höchstwert $1$.
+Numerische Attribute erreichen ihn nur bei maximalem Abstand.
 Dadurch können kategoriale Attribute die Distanz dominieren~\cites[S.~7--8]{DOrazio2021}[S.~3]{Liu2024}[S.~90]{Foss2019}.
 Abhilfe schaffen Gewichte $w_j \geq 0$ je Attribut:
 \[
   d(r,s) = \frac{\sum_{j=1}^{m} w_j\, \delta_j(r,s)\, d_j(r,s)}{\sum_{j=1}^{m} w_j\, \delta_j(r,s)}.
 \]
-Mit $w_j = 1$ für alle Attribute ergibt sich die ungewichtete Form.
+Mit $w_j = 1$ für alle Attribute ergibt sich wieder die ungewichtete Form.
 Wie die Gewichte zu wählen sind, ist nicht allgemein festgelegt~\cites[S.~89]{Foss2019}[S.~3]{Velden2019}.
-Sie können sich etwa an der Wichtigkeit eines Attributs oder an seinem Zusammenhang mit einer Zielgröße orientieren~\cites[S.~3--5]{Liu2024}[S.~10]{Tarsitano2011}.
+Sie können sich zum Beispiel an der Wichtigkeit eines Attributs oder an seinem Zusammenhang mit einer Zielgröße orientieren~\cites[S.~3--5]{Liu2024}[S.~10]{Tarsitano2011}.
 
 \section{Attributselektion}\label{sec:selektion-grundlagen}
-Nicht alle Attribute eines Risikos tragen gleich viel zur Ähnlichkeit bei, die für eine Empfehlung von Kontrollfamilien relevant ist.
-Die Attributselektion bestimmt deshalb, welche Attribute wie stark berücksichtigt werden.
-Ihr Ergebnis sind die Gewichte $w_j$ der Gower-Distanz (Abschnitt~\ref{sec:aehnlichkeit}).
+Nicht alle Attribute eines Datensatzes sind für eine bestimmte Aufgabe gleich nützlich.
+Die Attributselektion legt fest, welche Attribute berücksichtigt werden.
+Das Ergebnis kann eine Auswahl von Attributen oder ein Gewicht je Attribut sein, das angibt, wie stark es zählt.
+Solche Gewichte lassen sich beispielsweise in der gewichteten Gower-Distanz verwenden (Abschnitt~\ref{sec:aehnlichkeit}).
 
-Da einem Risiko mehrere Kontrollfamilien zugeordnet sein können, liegt ein Multi-Label-Problem vor.
+Wenn einem Objekt mehrere Kontrollfamilien zugeordnet werden können, spricht man von einem Multi-Label-Problem.
 Der einfachste Weg, ein solches Problem zu bearbeiten, ist \emph{Binary Relevance}.
-Dabei wird die Aufgabe in unabhängige binäre Teilaufgaben zerlegt, eine je Label, und für jede Teilaufgabe wird ein eigener binärer Klassifikator trainiert~\cite[S.~191--192]{Zhang2018}.
-Der Ansatz lässt sich mit jedem binären Lernverfahren kombinieren, berücksichtigt jedoch keine Zusammenhänge zwischen den Labels~\cite[S.~191--193]{Zhang2018}.
+Dabei wird die Aufgabe in unabhängige binäre Teilaufgaben zerlegt, eine je Label.
+Für jede Teilaufgabe wird ein eigener binärer Klassifikator trainiert~\cite[S.~191--192]{Zhang2018}.
+Dieser Ansatz lässt sich mit jedem binären Lernverfahren kombinieren.
+Zusammenhänge zwischen den Labels werden jedoch nicht berücksichtigt~\cite[S.~191--193]{Zhang2018}.
 
-Als binärer Klassifikator dient in dieser Arbeit GRANDE (\emph{Gradient-Based Decision Tree Ensembles}).
-Baumbasierte Ensembles gelten für tabellarische Daten mit gemischten Attributtypen weiterhin als besonders leistungsfähig~\cite[S.~1]{marton2024grande}.
-GRANDE lernt ein Ensemble harter, achsenparalleler Entscheidungsbäume, deren Parameter nicht wie bei klassischem Boosting nacheinander, sondern gemeinsam per Gradientenabstieg optimiert werden~\cite[S.~1--3]{marton2024grande}.
-Zusätzlich erhält jedes Blatt eines Baums ein eigenes Gewicht, sodass einzelne Bäume sich auf bestimmte Bereiche der Daten spezialisieren können~\cite[S.~4--5]{marton2024grande}.
+Für tabellarische Daten mit gemischten Attributtypen gelten baumbasierte Ensembles weiterhin als besonders leistungsfähig~\cite[S.~1]{marton2024grande}.
+Ein neueres Verfahren dieser Art ist GRANDE (\emph{Gradient-Based Decision Tree Ensembles}).
+GRANDE lernt ein Ensemble harter, achsenparalleler Entscheidungsbäume.
+Anders als beim klassischen Boosting werden die Parameter der Bäume nicht nacheinander, sondern gemeinsam per Gradientenabstieg optimiert~\cite[S.~1--3]{marton2024grande}.
+Zusätzlich erhält jedes Blatt eines Baums ein eigenes Gewicht.
+Dadurch können sich einzelne Bäume auf bestimmte Bereiche der Daten spezialisieren~\cite[S.~4--5]{marton2024grande}.
 
-Wie wichtig ein Attribut für ein trainiertes Modell ist, lässt sich mit der \emph{Permutation Importance} bestimmen.
-Dazu werden die Werte des Attributs in den Validierungsdaten zufällig vertauscht und der Rückgang der Vorhersagegüte gemessen, in dieser Arbeit über die Fläche unter der ROC-Kurve~\cites[S.~1341]{Altmann2010}[S.~279]{Kaneko2022}.
-Bei wenigen Datenpunkten ist das Verfahren jedoch instabil, und stark korrelierte Attribute erhalten eine zu geringe Wichtigkeit~\cite[S.~279]{Kaneko2022}.
-Entscheidend ist, dass die Selektion ausschließlich auf den Trainingsdaten erfolgt.
-Fließen die Testdaten in die Auswahl ein, fällt die anschließende Bewertung zu optimistisch aus~\cites[S.~6562]{Ambroise2002}[S.~1--2]{Varma2006}.
+Die \emph{Permutation Importance} bestimmt, wie wichtig ein Attribut für ein trainiertes Modell ist.
+Dazu werden die Werte des Attributs in den Validierungsdaten zufällig vertauscht.
+Anschließend wird gemessen, wie stark die Vorhersagegüte des Modells sinkt~\cites[S.~1341]{Altmann2010}[S.~279]{Kaneko2022}.
+Bei wenigen Datenpunkten ist das Verfahren jedoch instabil.
+Außerdem erhalten stark korrelierte Attribute eine zu geringe Wichtigkeit~\cite[S.~279]{Kaneko2022}.
+
+Wichtig ist, dass die Selektion ausschließlich auf den Trainingsdaten erfolgt.
+Wenn die Testdaten in die Auswahl einfließen, fällt die anschließende Bewertung zu optimistisch aus~\cites[S.~6562]{Ambroise2002}[S.~1--2]{Varma2006}.
 
 \section{Nachbarschafts- und clusterbasierte Empfehlung}\label{sec:empfehlung-grundlagen}
-Die untersuchten Verfahren beruhen auf dem fallbasierten Schließen (engl.~\emph{case-based reasoning}).
-Dabei wird zu einer neuen Situation eine ähnliche frühere Situation herangezogen, um das neue Problem zu lösen~\cite[S.~3]{Kolodner1992}.
-Übertragen auf diese Arbeit ist ein Fall ein bereits bewertetes Risiko, dessen Kontrollfamilien die frühere Lösung bilden.
-Kolodner unterscheidet vollautomatische Systeme von Systemen, die lediglich passende Fälle abrufen und einer Person vorlegen, wobei die Entscheidung bei der Person bleibt~\cite[S.~32]{Kolodner1992}.
-Das hier untersuchte System gehört zur zweiten Art, da es Kontrollfamilien nur vorschlägt.
-Im Folgenden bezeichnet $T$ die Menge der bereits bewerteten Risiken und $d$ die gewichtete Gower-Distanz (Abschnitt~\ref{sec:aehnlichkeit}).
+Viele Empfehlungsverfahren beruhen auf dem Grundgedanken des fallbasierten Schließens (engl.~\emph{case-based reasoning}).
+Dabei wird zu einer neuen Situation eine ähnliche frühere Situation herangezogen, um eine neue Situation zu lösen~\cite[S.~3]{Kolodner1992}.
+Kolodner unterscheidet zwei Arten solcher Systeme.
+Die einen lösen Probleme vollautomatisch.
+Die anderen rufen nur passende Fälle ab und legen sie einer Person vor, die dann selbst entscheidet~\cite[S.~32]{Kolodner1992}.
 
-Das einfachste Verfahren dieser Art ist die Nächste-Nachbarn-Klassifikation (kNN).
-Zu einem neuen Risiko $r$ werden die $l$ Risiken aus $T$ mit der geringsten Distanz bestimmt, die Nachbarschaft $N_l(r)$.
-Die Einschätzung einer Familie $f$ ist der Anteil der Nachbarn, denen $f$ zugeordnet ist:
+Ein einfaches Verfahren dieser Art ist die Nächste-Nachbarn-Klassifikation (kNN).
+Zu einem neuen Objekt $r$ werden die $l$ bekannten Objekte mit der geringsten Distanz bestimmt, die Nachbarschaft $N_l(r)$.
+Für jedes Label $f$ lässt sich dann der Anteil der Nachbarn, die dieses Label haben, zählen
 \[
   c_f(r) = \frac{|\{s \in N_l(r) : f \in Y_s\}|}{l}.
 \]
-Empfohlen werden die Familien mit der höchsten Einschätzung (Definition~\ref{def:empfehlung}).
-Das Ergebnis hängt allerdings stark von der Größe der Nachbarschaft ab, und bei einfacher Mehrheitsentscheidung zählt jeder Nachbar gleich viel~\cite[S.~16618]{Ma2017}.
+Das Ergebnis hängt allerdings stark von der Größe der Nachbarschaft ab.
+Außerdem zählt bei einer einfachen Mehrheitsentscheidung jeder Nachbar gleich viel~\cite[S.~16618]{Ma2017}.
 
-Clusterbasierte Verfahren teilen die Risiken aus $T$ vorab in Gruppen ein und ordnen ein neues Risiko der nächstgelegenen Gruppe zu.
-Das bekannte k-Means beschreibt jede Gruppe durch ihren Mittelwert, der für beliebige Unähnlichkeiten jedoch nicht definiert ist~\cite[S.~171]{Schubert2019}.
-k-Medoids verwendet stattdessen den Medoid, also das Objekt einer Gruppe mit der geringsten Unähnlichkeit zu allen anderen~\cite[S.~171]{Schubert2019}.
-Dafür muss die Unähnlichkeit keine Metrik sein, sodass sich auch die Gower-Distanz verwenden lässt~\cite[S.~173]{Schubert2019}.
-Der bekannteste Algorithmus ist PAM (\emph{Partitioning Around Medoids}).
-Er wählt zunächst nacheinander die Medoide, welche die Summe der Distanzen am stärksten verringern, und tauscht anschließend so lange Medoide gegen andere Objekte, wie sich diese Summe weiter verringert~\cite[S.~173]{Schubert2019}.
+Bei clusterbasierten Verfahren werden die bekannten Objekte vorab in Gruppen eingeteilt.
+Ein neues Objekt wird dann der nächstgelegenen Gruppe zugeordnet.
+Das bekannte k-Means beschreibt jede Gruppe durch ihren Mittelwert.
+Für beliebige Unähnlichkeiten ist ein solcher Mittelwert jedoch nicht definiert~\cite[S.~171]{Schubert2019}.
+k-Medoids verwendet stattdessen den Medoid.
+Das ist das Objekt einer Gruppe mit der geringsten Unähnlichkeit zu allen anderen~\cite[S.~171]{Schubert2019}.
+Die Unähnlichkeit muss dafür keine Metrik sein, sodass sich auch die Gower-Distanz verwenden lässt~\cite[S.~173]{Schubert2019}.
+Ein bekannter Algorithmus ist PAM (\emph{Partitioning Around Medoids}).
+Er wählt zunächst nacheinander die Medoide, welche die Summe der Distanzen am stärksten verringern.
+Danach tauscht er so lange Medoide gegen andere Objekte aus, bis sich diese Summe weiter verringert~\cite[S.~173]{Schubert2019}.
 Da das globale Optimum nur mit hohem Aufwand zu finden ist, erreicht PAM ein lokales Optimum~\cite[S.~173]{Schubert2019}.
-Die Gruppen werden allein aus den Attributen gebildet, die Kontrollfamilien fließen nicht ein.
-Ein neues Risiko wird der Gruppe $C$ mit dem nächstgelegenen Medoid zugeordnet, und die Einschätzung einer Familie ist ihr Anteil unter den Mitgliedern von $C$.
 
-Die Anzahl der Gruppen $K$ muss bei k-Medoids vorgegeben werden.
-Eine Hilfe zur Wahl ist die Silhouette, die nur die Einteilung und die Distanzen zwischen den Objekten benötigt~\cite[S.~55]{Rousseeuw1987}.
-Für ein Objekt $i$ sei $a(i)$ die mittlere Distanz zu den übrigen Mitgliedern seiner Gruppe und $b(i)$ die kleinste mittlere Distanz zu den Mitgliedern einer anderen Gruppe~\cite[S.~55]{Rousseeuw1987}.
+Bei k-Medoids muss die Anzahl der Gruppen $K$ vorgegeben werden.
+Eine Hilfe zur Wahl ist die Silhouette.
+Sie benötigt nur die Einteilung und die Distanzen zwischen den Objekten~\cite[S.~55]{Rousseeuw1987}.
+Für ein Objekt $i$ sei $a(i)$ die mittlere Distanz zu den übrigen Mitgliedern seiner Gruppe und $b(i)$ sei die kleinste mittlere Distanz zu den Mitgliedern einer anderen Gruppe~\cite[S.~55]{Rousseeuw1987}.
 Die Silhouette ist dann
 \[
   s(i) = \frac{b(i) - a(i)}{\max\{a(i), b(i)\}},
 \]
 wobei Werte nahe 1 eine gute Zuordnung anzeigen~\cite[S.~56]{Rousseeuw1987}.
-Gewählt wird das $K$ mit der größten mittleren Silhouette~\cite[S.~53]{Rousseeuw1987}.
-Ein hoher Wert ist allerdings vorsichtig zu deuten, da schon ein einzelner weit entfernter Ausreißer eine scheinbar starke Gruppenstruktur erzeugt~\cite[S.~60]{Rousseeuw1987}.
-
-Als Vergleichsmaßstab dient eine Baseline, die jedem neuen Risiko unabhängig von seinen Attributen die in $T$ häufigsten Familien empfiehlt.
-Die Einschätzung ist hier der Anteil der Risiken in $T$, denen die Familie zugeordnet ist.
-Eine weitere Variante ersetzt die Gower-Distanz durch die GRANDE-Modelle aus Abschnitt~\ref{sec:selektion-grundlagen}.
-Zwei Risiken gelten dabei als umso ähnlicher, je größer das Gewicht der Bäume ist, in denen beide im selben Blatt landen.
+Die mittlere Silhouette über alle Objekte kann genutzt werden, um $K$ zu wählen~\cite[S.~53]{Rousseeuw1987}.
+Ein hoher Wert ist allerdings vorsichtig zu deuten.
+Denn schon ein einzelner weit entfernter Ausreißer kann eine scheinbar starke Gruppenstruktur erzeugen~\cite[S.~60]{Rousseeuw1987}.
 
 \section{Bewertung von Empfehlungen}\label{sec:metriken}
-Zur Bewertung wird eine Empfehlung $\hat{R}_r$ (Definition~\ref{def:empfehlung}) mit den tatsächlich zugeordneten Familien $Y_r$ verglichen.
-Zum einen wird geprüft, wie viele der vorgeschlagenen Familien zutreffen.
-Zum anderen wird geprüft, ob die Einschätzungen $c_i$ der tatsächlichen Trefferquote entsprechen.
+Um eine Empfehlung $\hat{R}_r$ zu bewerten, wird sie mit den tatsächlich zutreffenden Labels $Y_r$ verglichen.
+Dabei interessieren zwei Fragen.
+Die erste ist, wie viele der Vorschläge zutreffen.
+Die zweite ist, ob die angegebenen Einschätzungen $c_i$ zur tatsächlichen Trefferquote passen.
 
-Für die erste Eigenschaft werden bei Empfehlungsverfahren meist Precision und Recall über die obersten Ränge verwendet, da Nutzer in der Regel nur die ersten Vorschläge betrachten~\cite[S.~1748]{Krichene2020}.
-Precision@$k$ ist der Anteil zutreffender Familien unter den $k$ Vorschlägen, Recall@$k$ der Anteil der tatsächlichen Familien, die unter den $k$ Vorschlägen gefunden werden~\cite[S.~1749]{Krichene2020}:
+Für die erste Frage werden bei Empfehlungsverfahren meist Precision und Recall über die obersten Ränge verwendet.
+Der Grund ist, dass Nutzer in der Regel nur die ersten Vorschläge betrachten~\cite[S.~1748]{Krichene2020}.
+Precision@$k$ ist der Anteil der zutreffenden Vorschläge unter den ersten $k$.
+Recall@$k$ ist der Anteil der tatsächlichen Labels, die unter den ersten $k$ Vorschlägen gefunden werden~\cite[S.~1749]{Krichene2020}:
 \[
   \mathrm{P@}k(r) = \frac{|\{f_i : f_i \in Y_r\}|}{k},
   \qquad
   \mathrm{R@}k(r) = \frac{|\{f_i : f_i \in Y_r\}|}{|Y_r|}.
 \]
-Beide Werte werden je Risiko berechnet und anschließend über alle bewerteten Risiken gemittelt~\cite[S.~1749]{Krichene2020}.
+Beide Werte werden je Objekt berechnet und anschließend über alle Objekte gemittelt~\cite[S.~1749]{Krichene2020}.
 
 Eine Einschätzung ist gut kalibriert, wenn sie der beobachteten Häufigkeit entspricht.
-Wird für viele Fälle eine Wahrscheinlichkeit von 70\,\% angegeben, sollte das Ereignis in ca. 70\,\% dieser Fälle eintreten~\cite[S.~2]{Pavlovic2025}.
-Da die Einschätzung stetig ist, lässt sich die Kalibrierung mit endlich vielen Daten nur näherungsweise messen, indem die Vorhersagen in $M$ Intervalle $B_1, \dots, B_M$ eingeteilt werden~\cite[S.~7]{Wang2025}.
+Wenn für viele Fälle eine Wahrscheinlichkeit von 70\,\% angegeben wird, sollte das Ereignis in etwa 70\,\% dieser Fälle eintreten~\cite[S.~2]{Pavlovic2025}.
+Da die Einschätzung stetig ist, lässt sich die Kalibrierung mit endlich vielen Daten nur näherungsweise messen.
+Dazu werden die Vorhersagen in $M$ Intervalle $B_1, \dots, B_M$ eingeteilt~\cite[S.~7]{Wang2025}.
 Ein verbreitetes Maß ist der erwartete Kalibrierungsfehler (engl.~\emph{expected calibration error}, ECE)~\cite[S.~5]{Pavlovic2025}.
 Er ist das gewichtete Mittel der Abstände zwischen Trefferquote und mittlerer Einschätzung je Intervall~\cites[S.~7]{Wang2025}[S.~3]{Pavlovic2025}:
 \[
   \mathrm{ECE} = \sum_{m=1}^{M} \frac{|B_m|}{N} \, \bigl| \mathrm{acc}(B_m) - \mathrm{conf}(B_m) \bigr|.
 \]
-In dieser Arbeit ist jeder Vorschlag $(f_i, c_i)$ ein Datenpunkt, $N$ die Anzahl aller Vorschläge, $\mathrm{acc}(B_m)$ der Anteil der Vorschläge in $B_m$, deren Familie zutrifft, und $\mathrm{conf}(B_m)$ ihre mittlere Einschätzung.
-Anders als bei der klassischen ECE, die nur die höchste vorhergesagte Wahrscheinlichkeit betrachtet, gehen damit alle Vorschläge ein~\cite[S.~7]{Pavlovic2025}.
-Ergänzend zeigt ein Reliability-Diagramm je Intervall die mittlere Einschätzung gegen die Trefferquote, wobei die Diagonale perfekter Kalibrierung entspricht~\cite[S.~8]{Wang2025}.
+Dabei ist $N$ die Anzahl aller Vorhersagen, $\mathrm{acc}(B_m)$ der Anteil der zutreffenden Vorhersagen in $B_m$ und $\mathrm{conf}(B_m)$ deren mittlere Einschätzung.
+Die klassische ECE betrachtet nur die höchste vorhergesagte Wahrscheinlichkeit~\cite[S.~7]{Pavlovic2025}.
+Ergänzend zeigt ein Reliability-Diagramm für jedes Intervall die mittlere Einschätzung im Verhältnis zur Trefferquote.
+Die Diagonale entspricht dabei perfekter Kalibrierung~\cite[S.~8]{Wang2025}.
 
 Die ECE hat zwei bekannte Schwächen.
-Erstens hängt sie von der Anzahl der Intervalle ab, da wenige Intervalle das Ergebnis verzerren und viele Intervalle nur dünn besetzt sind~\cites[S.~6]{Wang2025}[S.~6--7]{Pavlovic2025}.
-Zweitens bedeutet eine niedrige ECE keine hohe Treffsicherheit, denn ein Modell, das stets die häufigste Klasse mit deren Anteil als Wahrscheinlichkeit vorhersagt, erreicht eine ECE von 0~\cite[S.~6]{Pavlovic2025}.
+Erstens hängt sie von der Anzahl der Intervalle ab.
+Wenige Intervalle verzerren das Ergebnis, und viele Intervalle sind nur dünn besetzt~\cites[S.~6]{Wang2025}[S.~6--7]{Pavlovic2025}.
+Zweitens bedeutet eine niedrige ECE nicht automatisch eine hohe Treffsicherheit.
+Ein Modell, das stets die häufigste Klasse mit deren Anteil als Wahrscheinlichkeit vorhersagt, erreicht eine ECE von 0~\cite[S.~6]{Pavlovic2025}.
