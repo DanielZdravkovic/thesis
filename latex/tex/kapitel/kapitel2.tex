@@ -33,7 +33,63 @@ Typische Attribute sind eine Beschreibung, eine Kategorie, Wahrscheinlichkeit un
 Das Register wird fortlaufend genutzt und nach jeder Überprüfung beginnt ein neuer Zyklus~\cites[S.~13]{nistir8286}[S.~17]{iso27005}.
 Daher enthält es neben aktuellen Risiken auch bereits bewertete und mit Maßnahmen versehene Risiken.
 
-\todo[Attribute]{Attribute definieren in einem eigenen Abschnitt}
+\subsection{Attribute eines Risikos}\label{subsec:attribute}
+Welche Attribute ein Risk Register genau enthält, legt jede Organisation selbst fest~\cite[S.~13]{nistir8286}.
+Das in dieser Arbeit untersuchte Register enthält deutlich mehr Felder, als hier beschrieben werden.
+Die folgenden Gruppen orientieren sich an den Elementen, die NIST für einen Eintrag vorschlägt~\cites[S.~12--13]{nistir8286}[S.~66--67]{nistir8286a}.
+
+\paragraph{Beschreibung:}
+Die Beschreibung schildert das Risiko als Szenario.
+Nach NIST besteht sie aus vier Teilen~\cite[S.~24]{nistir8286a}.
+Dazu gehören das betroffene Asset, die Bedrohung, die Schwachstelle, die die Bedrohung ausnutzt, und die möglichen Folgen.
+Assets sind dabei nicht nur technische Systeme, sondern alle Ressourcen, die zur Erreichung der Ziele beitragen, wie Personen, Daten oder Dienste~\cite[S.~25]{nistir8286a}.
+Die Beschreibung sollte Ursache und Wirkung klar erkennen lassen~\cite[S.~44]{nistir8286a}.
+Sie liegt meist als Freitext vor.
+
+\paragraph{Bedrohung:}
+Die Bedrohung wird oft genauer erfasst als in der Beschreibung allein.
+NIST unterscheidet dafür die Quelle der Bedrohung, die Art, also versehentlich oder absichtlich, die Motivation und die Handlung~\cite[S.~28--29]{nistir8286a}.
+Das BSI fasst typische Bedrohungen in 47 elementaren Gefährdungen zusammen, etwa Feuer, Schadprogramme oder den Missbrauch von Berechtigungen~\cite[S.~13--15]{bsi2003}.
+
+\paragraph{Einordnung:}
+Über eine Kategorie werden Risiken nach gemeinsamen Themen geordnet.
+Die Kategorie kann sich dabei beispielweise an Kontrollfamilien, an Arten von Bedrohungen oder an den betroffenen Geschäftsbereichen orientieren~\cite[S.~45--46]{nistir8286a}.
+Eine Einordnung in die Funktionen und Kategorien des NIST CSF ist ebenfalls möglich (Abschnitt~\ref{subsec:kontrollen}).
+
+\paragraph{Bewertung:}
+Den Kern eines Eintrags bilden Wahrscheinlichkeit und Auswirkung.
+Aus beiden ergibt sich die Höhe des Risikos, zum Beispiel als ihr Produkt~\cite[S.~19]{nistir8286a}.
+Die Bewertung kann qualitativ oder quantitativ erfolgen~\cite[S.~47--48]{nistir8286a}.
+Bei einer qualitativen Bewertung werden beide Größen in Stufen eingeteilt.
+Das BSI schlägt für die Eintrittshäufigkeit die Stufen selten, mittel, häufig und sehr häufig vor.
+Für die Schadenshöhe nennt es vernachlässigbar, begrenzt, beträchtlich und existenzbedrohend~\cite[S.~26--27]{bsi2003}.
+Eine Risikomatrix ordnet jeder Kombination eine Risikokategorie von gering bis sehr hoch zu~\cite[S.~27--28]{bsi2003}.
+Die Auswirkung wird häufig getrennt nach den Schutzzielen Vertraulichkeit, Integrität und Verfügbarkeit betrachtet~\cites[S.~8]{iso27000}[S.~13]{bsi2003}.
+Bei einer quantitativen Bewertung wird der Schaden in Geld angegeben.
+Er kann je Ereignis oder als erwarteter Verlust pro Jahr ausgedrückt werden~\cite[S.~43]{nistir8286a}.
+\todo[FAIR]{Quantitative Felder (Loss Event Frequency, Loss Magnitude) mit Open FAIR O-RT belegen}
+
+Viele Register halten die Bewertung zweimal fest.
+Die erste beschreibt das Risiko vor der Behandlung, die zweite das erwartete Risiko nach Umsetzung der Kontrollen~\cites[S.~66]{nistir8286a}[S.~6]{bsi2003}.
+So lässt sich die Wirkung der Kontrollen abschätzen.
+
+\paragraph{Behandlung:}
+Für jedes Risiko wird festgehalten, wie damit umgegangen wird.
+Übliche Arten sind Vermeiden, Reduzieren, Übertragen und Akzeptieren~\cites[S.~66]{nistir8286a}[S.~33]{bsi2003}.
+Dazu kommt eine Beschreibung der geplanten Maßnahmen~\cite[S.~13]{nistir8286}.
+Die zugeordneten Kontrollen sind in dieser Arbeit die Zielgröße (Abschnitt~\ref{subsec:kontrollen}).
+
+\paragraph{Regulatorische Relevanz:}
+Einige Attribute halten fest, ob ein Risiko eine kritische Anlage betrifft.
+Kritische Anlagen sind Anlagen, die für eine kritische Dienstleistung erheblich sind, etwa in den Sektoren Energie, Gesundheit oder Informationstechnik und Telekommunikation~\cite[§~2 Nr.~22, 24]{bsig2025}.
+Ihre Betreiber gelten als besonders wichtige Einrichtungen und müssen strengere Maßnahmen zum Risikomanagement umsetzen~\cite[§§~28, 30, 31]{bsig2025}.
+Bis Dezember 2025 sprach das Gesetz von \emph{Kritischen Infrastrukturen} (KRITIS)~\cite[§~39 Abs.~3]{bsig2025}.
+Die Felder im untersuchten Register tragen noch diesen älteren Namen.
+
+\paragraph{Verwaltung:}
+Weitere Attribute dienen der Verwaltung des Eintrags.
+Dazu gehören eine Kennung, der Risikoeigentümer, der Status sowie das Datum der Identifikation~\cites[S.~12--13]{nistir8286}[S.~66--67]{nistir8286a}.
+Sie beschreiben jedoch nicht das Risiko selbst.
 
 \subsection{Kontrollen und Kontrollkataloge}\label{subsec:kontrollen}
 Die Maßnahmen, mit denen ein Risiko behandelt wird, werden als \emph{Kontrollen} (engl.~\emph{controls}) bezeichnet.
