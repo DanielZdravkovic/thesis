@@ -40,6 +40,35 @@ Vom Risiko $r$ selbst werden dabei nur die Attribute $x_r$ und nicht $Y_r$ verwe
 \end{definition}
 Die Einschätzung $c_i$ gibt an, wie zuverlässig die Empfehlung der Familie $f_i$ eingeschätzt wird.
 
+\section{Herausforderungen}\label{sec:herausforderungen}
+Die Beantwortung dieser Forschungsfrage wird durch mehrere Eigenschaften der Daten und des Anwendungsfalls erschwert.
+
+\paragraph{Gemischte Attribute:}
+Ein Risiko wird durch kategoriale, numerische und textuelle Attribute beschrieben.
+Während sich die ersten beiden Typen mit etablierten Distanzmaßen vergleichen lassen, müssen die Freitexte zunächst in eine vergleichbare Darstellung überführt werden.
+
+\paragraph{Fehlende Kategorisierung von Kontrollen:}
+Die Kontrollen eines Risikos liegen nur als Freitext vor.
+Eine Kategorisierung, auf der eine Empfehlung aufbauen könnte, ist nicht vorhanden.
+Die Risikobewerter folgen zwar einem internen Schema, dieses ist jedoch nicht in den Daten abgebildet und steht mir als Quelle nicht zur Verfügung.
+Die Kontrollen müssen daher zunächst zu Kontrollfamilien zusammengefasst werden, auf deren Ebene dann verglichen und empfohlen wird.
+
+\paragraph{Mehrere Kontrollfamilien je Risiko:}
+Die Kontrollen eines Risikos verteilen sich in der Regel auf mehrere Kontrollfamilien.
+Anders als bei einer klassischen Klassifikation, bei der jedem Objekt genau eine Klasse zugeordnet wird, muss unser Verfahren eine Menge passender Kontrollfamilien empfehlen.
+
+\paragraph{Ungleiche Verteilung:}
+Die verschiedenen Kontrollfamilien sind ungleichmäßig verteilt.
+Für seltene Kontrollfamilien liegen kaum Vergleichsfälle vor, was eine belastbare Empfehlung erschwert.
+
+\paragraph{Unvollständige Entwürfe:}
+Eine Empfehlung ist vor allem früh im Bewertungsprozess nützlich.
+In der Entwurfsphase sind jedoch viele Attribute noch nicht bekannt, sodass die Ähnlichkeitssuche auch mit unvollständigen Daten durchgeführt funktionieren muss.
+
+\paragraph{Vertraulichkeit:}
+Die Daten, die ich für diese Arbeit verwende, sind vertraulich.
+Externe Dienste sind daher nicht zulässig, sodass alle Verfahren lokal auf den Daten ausgeführt werden müssen.
+
 \section{Datenzugang und Datenschutz}\label{sec:datenschutz}
 Die Daten für diese Arbeit stammen aus dem Risk Register einer Anwendung, mit der bei \hsmafirma{} Security Risk Management betrieben wird.
 Die darin beschriebenen Risiken stellen Schwachstellen und Bedrohungen echter Systeme dar.
@@ -87,7 +116,7 @@ Deshalb wurde die Population in Absprache mit dem Betreuer im Unternehmen um die
 Untersucht werden also alle Risiken mit dem Status Active oder Closed.
 Für die Bewertung werden davon nur die Risiken verwendet, denen mindestens eine Kontrollfamilie zugeordnet ist.
 Nur bei diesen Risiken lässt sich prüfen, ob eine Empfehlung zutrifft.
-Insgesamt umfasst die Population 1.480 Risiken, von denen 270 mindestens eine Kontrollfamilie haben.
+Insgesamt umfasst die Population 1.480 Risiken, von denen 257 mindestens eine Kontrollfamilie haben.
 
 Der Status selbst wird nicht als Attribut verwendet, da die Kontrolle selbst unabhängig vom Status zugeordnet wird.
 
@@ -157,7 +186,7 @@ Von 60 Attributen, welche ich nach persönlicher Einschätzung in die Auswahl ge
 
 \subsection{Kontrollfamilien als Zielgröße}\label{subsec:familien}
 Die Kontrollen im Register sind keine Einträge aus einem festen Katalog.
-Sie werden von Hand eingetragen und sind deshalb sehr unterschiedlich formuliert.
+Sie werden manuell eingetragen und sind deshalb sehr unterschiedlich formuliert.
 Würde man einzelne Kontrollen empfehlen, kämen die meisten von ihnen nur bei einem oder zwei Risiken vor.
 Daraus lässt sich weder etwas lernen noch eine Empfehlung sinnvoll bewerten.
 Deshalb werden gleichartige Kontrollen zu Kontrollfamilien zusammengefasst.

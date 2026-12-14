@@ -15,41 +15,29 @@ Das ist vor allem dann ineffizient, wenn ein ähnliches Risiko bereits bewertet 
 Innerhalb dieser Arbeit will ich daher untersuchen, ob es möglich ist, zu einem neuen Sicherheitsrisiko allein anhand seiner Attribute die ähnlichsten bereits bewerteten Risiken zu finden, sodass deren Kontrollfamilien als Wiederverwendungsempfehlung vorgeschlagen werden können.
 
 \section{Problemstellung}\label{sec:problem}
-Die Beantwortung dieser Forschungsfrage wird durch mehrere Eigenschaften der Daten und des Anwendungsfalls erschwert.
+In einem Risk Register sammeln sich mit der Zeit viele bewertete Risiken mit den Kontrollen, die für sie festgelegt wurden.
+Dieses Wissen wird bei der Bewertung neuer Risiken bisher kaum genutzt.
+Wird ein neues Risiko erfasst, wählt der Risikobewerter die Kontrollen selbst aus.
+Ob es bereits ähnliche Risiken gibt und welche Kontrollen dort gewählt wurden, muss er aus seiner Erfahrung wissen oder manuell suchen.
 
-\paragraph{Gemischte Attribute:}
-Ein Risiko wird durch kategoriale, numerische und textuelle Attribute beschrieben.
-Während sich die ersten beiden Typen mit etablierten Distanzmaßen vergleichen lassen, müssen die Freitexte zunächst in eine vergleichbare Darstellung überführt werden.
+Daraus entstehen zwei Probleme.
+Erstens kostet die Bewertung Zeit, auch wenn ein vergleichbares Risiko schon einmal bewertet wurde.
+Zweitens können ähnliche Risiken unterschiedliche Kontrollen erhalten, je nachdem, wer sie bewertet und welche früheren Fälle er kennt.
+Die Bewertungen werden dadurch weniger einheitlich.
 
-\paragraph{Fehlende Kategorisierung von Kontrollen:}
-Die Kontrollen eines Risikos liegen nur als Freitext vor.
-Eine Kategorisierung, auf der eine Empfehlung aufbauen könnte, ist nicht vorhanden.
-Die Risikobewerter folgen zwar einem internen Schema, dieses ist jedoch nicht in den Daten abgebildet und steht mir als Quelle nicht zur Verfügung.
-Die Kontrollen müssen daher zunächst zu Kontrollfamilien zusammengefasst werden, auf deren Ebene dann verglichen und empfohlen wird.
+Eine manuelle Suche löst das nicht.
+Ein Risiko wird durch viele Attribute beschrieben, und ob zwei Risiken ähnlich sind, hängt von vielen dieser Attribute zugleich ab.
+Hinzu kommt, dass eine Unterstützung vor allem dann hilft, wenn ein Risiko neu angelegt wird.
+Zu diesem Zeitpunkt ist es aber meist noch nicht vollständig ausgefüllt.
 
-\paragraph{Mehrere Kontrollfamilien je Risiko:}
-Die Kontrollen eines Risikos verteilen sich in der Regel auf mehrere Kontrollfamilien.
-Anders als bei einer klassischen Klassifikation, bei der jedem Objekt genau eine Klasse zugeordnet wird, muss unser Verfahren eine Menge passender Kontrollfamilien empfehlen.
-
-\paragraph{Ungleiche Verteilung:}
-Die verschiedenen Kontrollfamilien sind ungleichmäßig verteilt.
-Für seltene Kontrollfamilien liegen kaum Vergleichsfälle vor, was eine belastbare Empfehlung erschwert.
-
-\paragraph{Unvollständige Entwürfe:}
-Eine Empfehlung ist vor allem früh im Bewertungsprozess nützlich.
-In der Entwurfsphase sind jedoch viele Attribute noch nicht bekannt, sodass die Ähnlichkeitssuche auch mit unvollständigen Daten durchgeführt funktionieren muss.
-
-\paragraph{Vertraulichkeit:}
-Die Daten, die ich für diese Arbeit verwende, sind vertraulich.
-Externe Dienste sind daher nicht zulässig, sodass alle Verfahren lokal auf den Daten ausgeführt werden müssen.
+Es fehlt also ein Verfahren, das zu einem neuen, auch unvollständigen Risiko automatisch ähnliche bewertete Risiken findet und deren Kontrollen als Vorschlag anbietet.
+Damit ein solcher Vorschlag im Alltag verwendet werden kann, muss außerdem erkennbar sein, wie verlässlich er ist.
 
 % Einschätzung statt Confidence?
 \section{Forschungsfrage und Hypothese}\label{sec:forschungsfrage}
-\begin{quote}
-  \itshape Welche Methoden eignen sich, um zu einem neuen Sicherheitsrisiko
-  allein anhand seiner Attribute die ähnlichsten bereits bewerteten Risiken zu
-  finden, sodass deren Kontrollfamilien mit einer belastbaren Einschätzung zur Wiederverwendung empfohlen werden können?
-\end{quote}
+Forschungsfrage: Welche Methoden eignen sich, um zu einem neuen Sicherheitsrisiko
+allein anhand seiner Attribute die ähnlichsten bereits bewerteten Risiken zu
+finden, sodass deren Kontrollfamilien mit einer belastbaren Einschätzung zur Wiederverwendung empfohlen werden können?
 
 Hypothese: Weisen Sicherheitsrisiken in ihren relevanten Attributen ähnliche
 Werte auf, lassen sich die Kontrollfamilien bekannter Risiken auf neue, ähnliche
