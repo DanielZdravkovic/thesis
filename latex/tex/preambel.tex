@@ -37,6 +37,9 @@
 % TikZ-Bibliotheken für die Pipeline-Abbildung
 \usetikzlibrary{arrows.meta, positioning}
 
+% Float-Barrier, damit Abbildungen nicht über Abschnittsgrenzen hinaus rutschen
+\usepackage[section]{placeins}
+
 % Sonderzeichen in Listings (pdflatex/listings kann kein Multibyte-UTF-8)
 \lstset{
   literate={ä}{{\"a}}1 {ö}{{\"o}}1 {ü}{{\"u}}1 {Ä}{{\"A}}1 {Ö}{{\"O}}1

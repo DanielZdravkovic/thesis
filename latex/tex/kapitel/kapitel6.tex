@@ -1,16 +1,66 @@
 % !TeX root = ../thesis.tex
 % Kapitel 6
-\chapter{Fazit}
-\label{cha:fazit}
+\chapter{Fazit}\label{cha:fazit}
 
-\section{Zusammenfassung}
-\label{sec:zusammenfassung}
-\todo{Kurze Zusammenfassung und Antwort auf die Forschungsfrage.}
+\section{Zusammenfassung}\label{sec:zusammenfassung}
 
-\section{Kritische Reflexion}
-\label{sec:reflexion}
-\todo{Plan vs.\ Verlauf, was gut lief und was nicht.}
+Diese Arbeit hat Methoden verglichen, die zu einem neuen Sicherheitsrisiko allein anhand seiner Attribute ähnliche bewertete Risiken finden und deren Kontrollfamilien empfehlen.
+Grundlage waren 257 Risiken aus einem Risk Register mit 57 Attributen und 15 Kontrollfamilien.
+Verglichen wurden eine Baseline, die nur die häufigsten Familien empfiehlt, ein Nachbarschaftsverfahren und ein Clustering auf der Gower-Distanz sowie eine Ähnlichkeit über die Bäume von GRANDE\@.
+Zusätzlich wurde geprüft, ob eine Gewichtung der Attribute mit GRANDE die Ergebnisse verbessert und wie sich fehlende Attribute auswirken.
 
-\section{Ausblick}
-\label{sec:ausblick}
-\todo{Weitere Methoden (CBR, Random-Forest-Ähnlichkeit, NCA, TabPFN), Freitext-Embeddings \cite{reimers2019sbert}, zeitlicher Split.}
+Ähnliche Attribute hängen signifikant, aber schwach mit ähnlichen Kontrollfamilien zusammen.
+Auf vollständigen Risiken sind alle Methoden signifikant besser als die Baseline.
+Die Gewichtung der Attribute bringt keinen belastbaren Vorteil.
+Bei fehlenden Attributen nähern sich alle Methoden der Baseline an.
+
+Welche Methode sich eignet, hängt deshalb davon ab, wie vollständig das neue Risiko ist.
+Bei vollständig ausgefüllten Risiken liefert die Ähnlichkeit über die GRANDE-Bäume die besten Empfehlungen.
+Bei Entwürfen bleibt dagegen nur das Nachbarschaftsverfahren auf der ungewichteten Gower-Distanz signifikant besser als die Baseline.
+Da neue Risiken zu Beginn meist unvollständig sind, ist dieses Verfahren für die Entwurfsphase am besten geeignet.
+
+Die Einschätzung der Empfehlungen ist nur eingeschränkt belastbar.
+Die Confidence liegt bei allen Methoden über der tatsächlichen Trefferquote und darf deshalb nicht als Wahrscheinlichkeit gelesen werden.
+Sie ordnet die Vorschläge aber sinnvoll, weil Vorschläge mit höherer Confidence häufiger zutreffen.
+Mit einer Mindest-Confidence lässt sich ein Anteil der Treffer von über 60 Prozent erreichen, wenn dafür nicht jedes Risiko einen Vorschlag erhält.
+
+\section{Kritische Reflexion}\label{sec:reflexion}
+
+Die Pipeline wurde von Beginn an so aufgebaut, dass Selektion und Training nie Testrisiken sehen und dies durch Tests geprüft wird.
+Dadurch lassen sich alle Ergebnisse reproduzieren und Varianten wie in Abschnitt~\ref{sec:robustheit} ohne Änderungen am Ablauf rechnen.
+An einigen Stellen weicht der Verlauf aber vom ursprünglichen Plan ab.
+
+GRANDE ließ sich einsetzen, allerdings nur mit kleineren Einstellungen als vom Autor vorgesehen, weil das Training sonst zu lange gedauert hätte.
+Ob GRANDE mit den vollen Einstellungen andere Gewichte geliefert hätte, bleibt offen.
+Dafür kam mit der Ähnlichkeit über die GRANDE-Bäume eine Methode hinzu, die ursprünglich nicht geplant war und auf vollständigen Risiken am besten abschneidet.
+Die weiteren optionalen Verfahren wie fallbasiertes Schließen, Random-Forest-Ähnlichkeit, NCA und TabPFN wurden nicht umgesetzt.
+
+Die Bildung der Kontrollfamilien war aufwendiger als erwartet.
+Die Kontrollen sind im Register uneinheitlich erfasst, teils als Code, teils als Text und teils als beides.
+Die Regeln für die Zuordnung mussten deshalb mehrfach angepasst werden.
+Familien und Freitextkategorien wurden außerdem einmal auf allen Daten gebildet.
+Dadurch prägen auch die Texte späterer Testrisiken ihre Definition mit, auch wenn deren Familien dabei nicht verwendet werden.
+
+Für die Entwurfsphase war zunächst nur eine zufällige Maskierung geplant.
+Sie nimmt an, dass alle Attribute gleich oft fehlen.
+Ein Blick auf die Füllgrade zeigte aber, dass Entwürfe manche Attribute fast nie enthalten.
+Deshalb wurde die Maskierung nach dem Entwurfsprofil ergänzt, die zu deutlich anderen Ergebnissen führt.
+
+Die Aussagekraft der Ergebnisse ist durch die Daten begrenzt.
+Mit 257 auswertbaren Risiken sind viele Unterschiede zwischen den Methoden nicht signifikant.
+Zudem ist offen, wann die Felder zur Einordnung nach NIST im Register ausgefüllt werden.
+Sie erhalten die höchsten Gewichte, und ohne sie verlieren alle Methoden deutlich.
+Werden sie erst zusammen mit den Kontrollen gepflegt, stünden sie bei einem neuen Risiko noch nicht zur Verfügung.
+Ob Störfaktoren wie die Organisationseinheit den Zusammenhang zwischen Attributen und Familien erklären, wurde nicht abschließend untersucht.
+
+\section{Ausblick}\label{sec:ausblick}
+
+Als Erstes sollte geklärt werden, wann die Felder zur Einordnung nach NIST ausgefüllt werden, und das Experiment gegebenenfalls ohne sie wiederholt werden.
+Die Ergebnisse beruhen auf 257 Risiken aus einem einzigen Register.
+Eine Prüfung mit mehr Risiken oder Daten aus anderen Registern würde zeigen, ob sie übertragbar sind.
+Ein zeitlicher Test, bei dem ältere Risiken das Training und neuere den Test bilden, könnte den Einsatz realistischer nachbilden.
+
+Die Freitexte wurden in dieser Arbeit nur grob in Kategorien eingeteilt.
+Mit Satz-Embeddings ließe sich ihre Bedeutung genauer erfassen~\cite{reimers2019sbert}.
+Außerdem könnten die nicht umgesetzten Verfahren wie fallbasiertes Schließen, Random-Forest-Ähnlichkeit, NCA und TabPFN untersucht werden.
+Da die Confidence aller Methoden zu hoch ist, wäre auch eine nachträgliche Kalibrierung sinnvoll.
