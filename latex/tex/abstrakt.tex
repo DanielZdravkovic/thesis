@@ -6,7 +6,29 @@
 %          erkannt.
 
 % Kurze (maximal halbseitige) Beschreibung, worum es in der Arbeit geht auf Deutsch
-\newcommand{\hsmaabstractde}{\todo{Kurzfassung am Ende schreiben.}}
+\newcommand{\hsmaabstractde}{%
+Bei der Bewertung eines neuen Sicherheitsrisikos werden die Kontrollen meist neu ausgewählt, obwohl im Risk Register oft schon ähnliche Risiken mit ihren Kontrollen vorliegen.
+Diese Arbeit untersucht, ob sich zu einem neuen Risiko allein anhand seiner Attribute ähnliche bewertete Risiken finden lassen, deren Kontrollfamilien als Empfehlung dienen können.
+Grundlage sind 257 Risiken aus einem realen Security Risk Register mit 57 Attributen, deren Kontrollen zu 15 Kontrollfamilien zusammengefasst werden.
+Verglichen werden ein Nachbarschaftsverfahren und ein Clustering auf der Gower-Distanz, eine Ähnlichkeit über die Entscheidungsbäume von GRANDE und eine Baseline, die die häufigsten Familien empfiehlt.
+Zusätzlich wird geprüft, ob eine Gewichtung der Attribute mit GRANDE hilft und wie sich fehlende Attribute in der Entwurfsphase auswirken.
+Ähnliche Attribute hängen signifikant, aber schwach mit ähnlichen Kontrollfamilien zusammen.
+Auf vollständigen Risiken sind alle Verfahren signifikant besser als die Baseline, am besten schneidet die GRANDE-Ähnlichkeit mit einem Recall@3 von 0,72 ab.
+Die Gewichtung der Attribute bringt keinen belastbaren Vorteil.
+Bei unvollständigen Entwürfen bleibt nur das ungewichtete Nachbarschaftsverfahren mit einem Recall@3 von 0,65 signifikant besser als die Baseline.
+Die Confidence der Empfehlungen ist bei allen Verfahren zu hoch, ordnet die Vorschläge aber sinnvoll nach ihrer Trefferwahrscheinlichkeit.
+}
 
 % Kurze (maximal halbseitige) Beschreibung, worum es in der Arbeit geht auf Englisch
-\newcommand{\hsmaabstracten}{\todo{Englische Fassung, falls gefordert.}}
+\newcommand{\hsmaabstracten}{%
+When a new security risk is assessed, controls are usually selected anew, even though the risk register often already contains similar risks and their controls.
+This thesis examines whether similar assessed risks can be found for a new risk based only on its attributes, so that their control families can be recommended.
+The study uses 257 risks from a real security risk register with 57 attributes, whose controls are grouped into 15 control families.
+It compares a nearest-neighbour method and a clustering approach based on the Gower distance, a similarity derived from the decision trees of GRANDE, and a baseline that recommends the most frequent families.
+It also examines whether weighting the attributes with GRANDE helps and how missing attributes in the draft phase affect the results.
+Similar attributes are significantly but weakly related to similar control families.
+On complete risks, all methods perform significantly better than the baseline, with the GRANDE similarity achieving the highest recall@3 of 0.72.
+Weighting the attributes does not lead to a reliable improvement.
+For incomplete drafts, only the unweighted nearest-neighbour method remains significantly better than the baseline, with a recall@3 of 0.65.
+The confidence of all methods is too high, but it still ranks the recommendations in a useful order.
+}

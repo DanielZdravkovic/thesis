@@ -6,7 +6,7 @@ Alle Werte stammen aus der in Kapitel~\ref{cha:methodik} beschriebenen Pipeline.
 Wenn es nicht anders angegeben ist, werden die Ergebnisse über 5 Durchgänge gemittelt.
 Zunächst wird geprüft, ob Risiken mit ähnlichen Attributen auch ähnliche Kontrollfamilien aufweisen.
 Danach folgen die Ergebnisse zur Attributselektion, zum Vergleich der Methoden und zur Entwurfsphase.
-Anschließend wird untersucht, wie robust die Ergebnisse gegen anderen Versuchsparameter sind.
+Anschließend wird untersucht, wie robust die Ergebnisse gegen anderen Versuchsparametern sind.
 Abschnitt~\ref{sec:diskussion} ordnet die Ergebnisse den Teilfragen aus Kapitel~\ref{cha:einleitung} zu.
 
 \section{Ähnlichkeit von Attributen und Kontrollfamilien}\label{sec:zusammenhang}
@@ -18,7 +18,7 @@ Die Ähnlichkeit der Kontrollfamilien wird über den Jaccard-Koeffizienten der b
 Dafür wird der Zusammenhang mit einer Spearman-Korrelation gemessen.
 Hier werden die Werte nicht direkt verglichen, sondern nur ihre Ränge.
 
-Ein gewöhnlicher Test der Korrelation ist hier nicht geeignet, weil jedes Risiko in vielen Komninationen auftritt und diese somit nicht als unabhängige Stichprobe betrachtbar sind.
+Ein gewöhnlicher Korrelationstest ist hier nicht geeignet, weil jedes Risiko in vielen Komninationen auftritt und diese somit nicht als unabhängige Stichprobe betrachtbar sind.
 Stattdessen wird beim Mantel-Test eine Nullverteilung durch Permutation erzeugt~\cite{DinizFilho2013}.
 Die Familienmengen werden 999-mal zufällig auf die Risiken verteilt, während die Distanzen gleich bleiben.
 Der p-Wert zeigt an, wie viele Permutationen mindestens das beobachtete Ergebnis $\rho$ erreichen.
@@ -55,17 +55,18 @@ Dieser Abschnitt zeigt, welche Attribute der Selektor \code{grande} für wichtig
 \subsection{Vorgehen}
 
 In jedem Durchgang berechnet der Selektor \code{grande} nur auf den Trainingsrisiken ein Gewicht für jedes der 57 Attribute.
-Grundlage ist die Permutation Importance, also wie stark die AUC eines GRANDE-Modells sinkt, wenn die Werte eines Attributs vertauscht werden.
+Dazu wird die Permutation Importance verwendet, die angibt, wie stark die AUC eines GRANDE-Modells sinkt, wenn die Werte eines Attributs vertauscht werden.
 Für jede Kontrollfamilie wird ein eigenes Modell trainiert, und die Wichtigkeiten werden über die Familien gemittelt.
 Negative Werte werden auf 0 gesetzt und das größte Gewicht auf 1 normiert.
 Ein Attribut mit Gewicht 0 hat in der Gower-Distanz keinen Einfluss.
 
 Für die Stabilität werden die Gewichte der fünf Durchgänge verglichen.
 Je Durchgang werden die zehn Attribute mit dem höchsten Gewicht bestimmt.
-Die mittlere Jaccard-Ähnlichkeit dieser Mengen über alle Paare von Durchgängen zeigt, wie stark die Spitze übereinstimmt.
+Für je zwei Durchgänge wird mit der Jaccard-Ähnlichkeit gemessen, wie viele dieser zehn Attribute in beiden vorkommen.
+Der Mittelwert über alle Paare von Durchgängen zeigt, wie ähnlich die wichtigsten Attribute in den Durchgängen sind.
 Kendalls W misst, wie ähnlich die Rangfolge aller Attribute in den Durchgängen ist \todo{Quelle Kendalls W}.
-W liegt zwischen 0 und 1, ein Wert von 1 bedeutet dieselbe Rangfolge in allen Durchgängen.
-Liegt W unter 0,5, werden die Gewichte nur als Tendenz gedeutet.
+W liegt zwischen 0 und 1, wobei ein Wert von 1 bedeutet, dass die Rangfolge in allen Durchgängen gleich ist.
+Liegt W unter 0,5, werden die Gewichte nur als Tendenz gedeutet \todo{Quelle - gehört zur Deutung von Kendalls W}.
 
 Ob die Gewichtung hilft, zeigt der Vergleich mit dem Selektor \code{none}, der allen Attributen das Gewicht 1 gibt.
 Verglichen werden die Methoden \code{knn\_\allowbreak{}gower} und \code{clustering}, weil nur sie die Gewichte nutzen.
@@ -83,7 +84,7 @@ Die fünf wichtigsten Attribute tragen 47 bis 62 Prozent der Summe aller Gewicht
 Das Gewicht verteilt sich also auf wenige Attribute.
 
 Die mittlere Jaccard-Ähnlichkeit der zehn wichtigsten Attribute beträgt 0,36, Kendalls W liegt bei 0,46.
-W liegt damit unter 0,5, die Gewichte zeigen also nur Tendenzen.
+W liegt damit unter 0,5 und die Gewichte zeigen somit nur Tendenzen.
 Stabil ist vor allem die Spitze.
 Abbildung~\ref{fig:attr-stability} zeigt die mittleren Gewichte der 15 Attribute mit dem höchsten mittleren Gewicht.
 Ein Feld zur Einordnung nach dem NIST Cybersecurity Framework liegt im Mittel auf Rang 1,2 und hat ein mittleres Gewicht von fast 1.
@@ -102,7 +103,6 @@ Tabelle~\ref{tab:selektion-diff} zeigt den Unterschied im Recall@3 zwischen beid
 Ohne Maskierung unterscheiden sich die Ergebnisse bei keiner der beiden Methoden signifikant.
 Bei \code{knn\_\allowbreak{}gower} ist der Recall@3 mit Gewichtung bei jeder Maskierungsrate niedriger.
 Signifikant ist der Unterschied nur beim Entwurfsprofil, dort sinkt der Recall@3 um 0,07.
-Bei der Precision@3 ist der Rückgang beim Entwurfsprofil und bei 20 Prozent Maskierung signifikant.
 Bei \code{clustering} ist der Recall@3 mit Gewichtung bis 40 Prozent Maskierung um etwa 0,04 höher und bei 60 Prozent fast gleich.
 Beim Entwurfsprofil ist er um 0,04 niedriger.
 Keiner dieser Unterschiede ist signifikant.
@@ -131,23 +131,23 @@ Wie sich die Methoden bei unvollständigen Risiken verhalten, zeigt Abschnitt~\r
 
 \subsection{Vorgehen}
 
-Verglichen werden sechs Behandlungen.
-Das sind die Baseline, \code{grande\_\allowbreak{}similarity} sowie \code{knn\_\allowbreak{}gower} und \code{clustering} jeweils mit den Selektoren \code{none} und \code{grande}.
+Verglichen werden sechs Methoden.
+Das sind die Baseline, \code{grande\_\allowbreak{}similarity}, \code{knn\_\allowbreak{}gower} und \code{clustering} jeweils mit den Selektoren \code{none} und \code{grande}.
 Die Baseline und \code{grande\_\allowbreak{}similarity} zählen nur einmal, weil sie die Gewichte der Selektoren nicht nutzen.
-Jede Behandlung liefert für jedes der 257 Testrisiken einen Recall@3 und eine Precision@3.
+Jede Methode liefert für jedes der 257 Testrisiken einen Recall@3 und eine Precision@3.
 
-Zuerst prüft der Friedman-Test, ob sich die Behandlungen überhaupt unterscheiden \todo{Quelle Friedman}.
-Dazu werden die Behandlungen je Testrisiko nach ihrem Ergebnis in eine Rangfolge gebracht.
-Der Test prüft, ob die mittleren Ränge der Behandlungen gleich sind.
+Zuerst prüft der Friedman-Test, ob sich die Methoden überhaupt unterscheiden \todo{Quelle Friedman}.
+Dazu werden die Methoden je Testrisiko nach ihrem Ergebnis in eine Rangfolge gebracht.
+Der Test prüft, ob die mittleren Ränge der Methoden gleich sind.
 Kendalls W gibt an, wie einheitlich diese Rangfolge über die Testrisiken ist.
-Danach werden alle 15 Paare von Behandlungen mit dem Wilcoxon-Vorzeichen-Rang-Test verglichen, wie in Abschnitt~\ref{sec:ergebnisse-selektion} beschrieben.
+Danach werden alle 15 Paare von Methoden mit dem Wilcoxon-Vorzeichen-Rang-Test verglichen, wie in Abschnitt~\ref{sec:ergebnisse-selektion} beschrieben.
 Als Effektgröße dient die mittlere Differenz der Metrik über alle Testrisiken.
-Ergänzend wird die rang-biseriale Korrelation angegeben \todo{Quelle rang-biserial}.
-Sie liegt zwischen $-1$ und 1 und zeigt, wie eindeutig eine Behandlung bei den einzelnen Testrisiken besser abschneidet.
+Ergänzend wird die biseriale Rangkorrelation angegeben \todo{Quelle rang-biserial}.
+Sie liegt zwischen $-1$ und 1 und zeigt, wie eindeutig eine Methode bei den einzelnen Testrisiken besser abschneidet.
 
 \subsection{Ergebnisse}
 
-Abbildung~\ref{fig:methods-bar} zeigt Recall@3 und Precision@3 der sechs Behandlungen.
+Abbildung~\ref{fig:methods-bar} zeigt Recall@3 und Precision@3 der sechs Methoden.
 Den höchsten Recall@3 erreicht \code{grande\_\allowbreak{}similarity} mit 0,72.
 Es folgen \code{knn\_\allowbreak{}gower} ohne Gewichtung mit 0,68 sowie \code{clustering} und \code{knn\_\allowbreak{}gower} mit Gewichtung mit je 0,65.
 \code{clustering} ohne Gewichtung erreicht 0,61, die Baseline 0,52.
@@ -156,20 +156,20 @@ Bei der Precision@3 ist die Reihenfolge fast gleich, die Werte liegen zwischen 0
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{../bilder/ergebnisse/methods_bar.pdf}
-  \caption{Recall@3 und Precision@3 der sechs Behandlungen ohne Maskierung. Die gestrichelte Linie zeigt die Baseline. Ein Stern markiert einen signifikanten Unterschied zur Baseline (Wilcoxon, Holm, $\alpha = 0{,}05$).}\label{fig:methods-bar}
+  \caption{Recall@3 und Precision@3 der sechs Methoden ohne Maskierung. Die gestrichelte Linie zeigt die Baseline. Ein Stern markiert einen signifikanten Unterschied zur Baseline (Wilcoxon, Holm, $\alpha = 0{,}05$).}\label{fig:methods-bar}
 \end{figure}
 
-Der Friedman-Test zeigt einen signifikanten Unterschied zwischen den Behandlungen
+Der Friedman-Test zeigt einen signifikanten Unterschied zwischen den Methoden
 \[
 \chi^2 = 61{,}5, \qquad p < 0{,}001.
 \]
 Kendalls W beträgt aber nur 0,05.
-Die Rangfolge der Behandlungen ist über die einzelnen Testrisiken also sehr uneinheitlich.
+Die Rangfolge der Methoden ist über die einzelnen Testrisiken also sehr uneinheitlich.
 
 Alle fünf Methoden erreichen einen signifikant höheren Recall@3 als die Baseline.
 Der kleinste Abstand liegt bei 0,08 für das Clustering ohne Gewichtung.
 Der größte liegt bei 0,19 für die Ähnlichkeit über die GRANDE-Bäume.
-Die rang-biseriale Korrelation liegt dabei zwischen 0,41 und 0,58.
+Die biseriale Rangkorrelation liegt dabei zwischen 0,41 und 0,58.
 Auch bei der Precision@3 sind alle Methoden signifikant besser als die Baseline.
 
 Zwischen den Methoden sind nur wenige Unterschiede signifikant.
@@ -208,22 +208,21 @@ Dann sinkt die Abdeckung, also der Anteil der Risiken, die überhaupt einen Vors
 
 \subsection{Zufällige Maskierung}
 
-Abbildung~\ref{fig:degradation} zeigt den Recall@3 der Behandlungen bei steigender Maskierung.
+Abbildung~\ref{fig:degradation} zeigt den Recall@3 der Methoden bei steigender Maskierung.
 Die Baseline nutzt keine Attribute und bleibt deshalb bei 0,52.
-Alle anderen Methoden verlieren mit zunehmender Maskierung.
+Bei allen anderen Methoden sinkt der Recall@3, je mehr Attribute fehlen.
 Am stärksten sinkt \code{grande\_\allowbreak{}similarity}, von 0,72 ohne Maskierung auf 0,54 bei 60 Prozent.
 \code{knn\_\allowbreak{}gower} ohne Gewichtung sinkt von 0,68 auf 0,60, \code{clustering} ohne Gewichtung nur von 0,61 auf 0,57.
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{../bilder/ergebnisse/degradation.pdf}
-  \caption{Recall@3 der Behandlungen bei zufälliger Maskierung der Testrisiken. Die senkrechte Linie zeigt die Maskierungsrate, der ein durchschnittlicher Entwurf entspricht.}\label{fig:degradation}
+  \caption{Recall@3 der Methoden bei zufälliger Maskierung der Testrisiken. Die senkrechte Linie zeigt die Maskierungsrate, der ein durchschnittlicher Entwurf entspricht.}\label{fig:degradation}
 \end{figure}
 
 Bei 20 Prozent Maskierung sind noch drei Methoden signifikant besser als die Baseline.
 Bei 40 Prozent ist es nur noch \code{knn\_\allowbreak{}gower} ohne Gewichtung, mit einem Vorsprung von 0,10.
 Bei 60 Prozent ist keine Methode mehr signifikant besser als die Baseline.
-Dort ist \code{knn\_\allowbreak{}gower} ohne Gewichtung signifikant besser als \code{grande\_\allowbreak{}similarity}, um 0,06.
 
 \subsection{Entwurfsprofil}
 
@@ -242,10 +241,10 @@ Bei der Precision@3 ist dieser Rückstand signifikant.
 
 \begin{table}[htbp]
   \centering
-  \caption{Recall@3 je Behandlung bei zufälliger Maskierung und beim Entwurfsprofil}\label{tab:entwurf-recall}
+  \caption{Recall@3 je Methode bei zufälliger Maskierung und beim Entwurfsprofil}\label{tab:entwurf-recall}
   \begin{tabular}{lrrrrr}
     \toprule
-    Behandlung & 0 \% & 20 \% & 40 \% & 60 \% & Entwurf \\
+    Methode & 0 \% & 20 \% & 40 \% & 60 \% & Entwurf \\
     \midrule
     Baseline                                 & 0{,}52 & 0{,}52 & 0{,}52 & 0{,}52 & 0{,}52 \\
     \code{grande\_similarity}                & 0{,}72 & 0{,}70 & 0{,}63 & 0{,}54 & 0{,}47 \\
@@ -300,8 +299,8 @@ Bei \code{knn\_\allowbreak{}gower} und \code{grande\_\allowbreak{}similarity} wi
 Außerdem stimmen die Nachbarn in einer Variante nach ihrer Ähnlichkeit gewichtet ab statt mit gleichem Gewicht.
 Beim Clustering wird k-Medoids durch agglomeratives Clustering ersetzt.
 
-Der Zufall beeinflusst die Aufteilung in Durchgänge, die Maskierung und das Training von GRANDE\@.
-Deshalb wird das Experiment mit zwei weiteren Startwerten wiederholt, insgesamt also dreimal.
+Das Experiment wird mit drei verschiedenen Startwerten für den Zufallsgenerator durchgeführt.
+So lässt sich prüfen, wie stark die Ergebnisse von der zufälligen Aufteilung in Durchgänge, der Maskierung und dem Training von GRANDE abhängen.
 
 Zuletzt werden einzelne Attributgruppen weggelassen.
 In einer Variante fehlen die Attribute aus den Risk Responses, in einer anderen die Felder zur Einordnung nach NIST\@.
@@ -309,8 +308,8 @@ In der dritten fehlen alle Attribute, die bei Entwürfen weniger als halb so oft
 Das betrifft 30 der 57 Attribute.
 Diese Variante zeigt, wie gut die Methoden nur mit den Attributen abschneiden, die früh ausgefüllt werden.
 
-Für diese Läufe wurden keine Signifikanztests gerechnet.
-Verglichen werden die mittleren Werte über alle Testrisiken.
+Die Varianten werden anhand ihrer Mittelwerte über alle Testrisiken verglichen.
+Signifikanztests wie in den vorherigen Abschnitten werden dafür nicht durchgeführt.
 
 \subsection{Einstellungen der Methoden}
 
@@ -360,7 +359,7 @@ Bei 60 Prozent Maskierung ist keine Methode mehr besser als die Baseline.
   \caption{Recall@3 ohne Maskierung, wenn einzelne Attributgruppen fehlen}\label{tab:ablation}
   \begin{tabular}{lrrrr}
     \toprule
-    Behandlung & alle & ohne Responses & ohne NIST & ohne späte \\
+    Methode & alle & ohne Responses & ohne NIST & ohne späte \\
     \midrule
     Baseline                                 & 0{,}52 & 0{,}52 & 0{,}52 & 0{,}52 \\
     \code{grande\_similarity}                & 0{,}72 & 0{,}72 & 0{,}66 & 0{,}66 \\
@@ -381,18 +380,19 @@ Danach werden Zusammenhänge zwischen den Ergebnissen und die Grenzen der Arbeit
 
 \paragraph{Hypothese}
 Die Hypothese wird bestätigt, allerdings nur in schwacher Form.
-Ähnliche Attribute gehen signifikant mit ähnlichen Kontrollfamilien einher, die Korrelation ist mit 0,16 aber gering (Abschnitt~\ref{sec:zusammenhang}).
-Deutlich mehr gemeinsame Familien als zufällig erwartet haben nur die ähnlichsten Paare.
+Ähnliche Attribute gehen signifikant mit ähnlichen Kontrollfamilien einher, jedoch ist die Korrelation mit 0,16 gering (Abschnitt~\ref{sec:zusammenhang}).
+Nur sehr ähnliche Risiken teilen deutlich mehr Familien, als durch Zufall zu erwarten wäre.
 Bei weniger ähnlichen Paaren ist kein Zusammenhang mehr zu erkennen.
 Trotzdem reicht dieser Zusammenhang aus, damit alle Methoden ohne Maskierung signifikant besser abschneiden als die Baseline.
 
 \paragraph{Teilfrage~\ref{tf: attribute}}
 Die Gewichtung der Attribute mit GRANDE verbessert die Empfehlungen nicht.
-Bei \code{knn\_\allowbreak{}gower} sind die Ergebnisse mit Gewichtung bei jeder Maskierung schlechter, beim Entwurfsprofil signifikant (Abschnitt~\ref{sec:ergebnisse-selektion}).
+Bei \code{knn\_\allowbreak{}gower} sind die Ergebnisse mit Gewichtung bei jeder Maskierung schlechter und beim Entwurfsprofil sogar signifikant (Abschnitt~\ref{sec:ergebnisse-selektion}).
 Beim Clustering ist die Gewichtung tendenziell besser, aber nie signifikant.
-Über drei Startwerte schrumpft dieser Vorsprung auf 0,03 (Abschnitt~\ref{sec:robustheit}).
-Auch die Auswahl selbst ist nur teilweise stabil.
-Kendalls W liegt mit 0,46 unter 0,5, stabil sind vor allem die wichtigsten Attribute.
+Über drei Startwerte schrumpft dieser Vorsprung sogar auf 0,03 (Abschnitt~\ref{sec:robustheit}).
+Auch die Gewichtung selbst ist nur teilweise stabil und ändert sich zwischen den Läufen.
+Hier liegt Kendalls W mit 0,46 unter 0,5.
+Stabil sind vor allem die wichtigsten Attribute.
 
 \paragraph{Teilfrage~\ref{tf: methoden}}
 Alle untersuchten Methoden übertreffen die Baseline auf vollständigen Risiken signifikant (Abschnitt~\ref{sec:methodenvergleich}).
