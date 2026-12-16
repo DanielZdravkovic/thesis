@@ -1,0 +1,89 @@
+\section{Attribute und Gruppen}\label{sec:anhang-attribute}
+Tabelle~\ref{tab:attribute} zeigt alle Attribute, die aus dem Register extrahiert werden, und ihre Zuordnung zu den Gruppen aus Abschnitt~\ref{subsec:attribute}.
+Freitexte werden im Vorfilter durch eine Kategorie ersetzt (Abschnitt~\ref{subsec:vorfilter}).
+Die Attribute der Risk Responses werden je Risiko zusammengefasst (Abschnitt~\ref{subsec:responses}).
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{6.4cm}>{\raggedright\arraybackslash}p{2.6cm}}
+  \caption{Attribute eines Risikos und ihre Gruppe}\label{tab:attribute}\\
+  \toprule
+  Attribut & Beschreibung & Gruppe \\
+  \midrule
+  \endfirsthead
+  \toprule
+  Attribut & Beschreibung & Gruppe \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  % Beschreibung
+  \code{name} & Titel des Risikos (Freitext) & Beschreibung \\
+  \code{description} & Beschreibung des Risikos (Freitext) & Beschreibung \\
+  \code{condition} & Bedingung, unter der das Risiko eintritt (Freitext) \todo{prüfen} & Beschreibung \\
+  \code{consequence} & Mögliche Folgen (Freitext) & Beschreibung \\
+  \code{assetInformation} & Angaben zum betroffenen Asset (Freitext) & Beschreibung \\
+  \midrule
+  % Bedrohung
+  \code{threatAgent} & Quelle der Bedrohung & Bedrohung \\
+  \code{threatEvent} & Bedrohungsereignis & Bedrohung \\
+  \midrule
+  % Einordnung
+  \code{category} & Kategorie des Risikos & Einordnung \\
+  \code{subCategory} & Unterkategorie des Risikos & Einordnung \\
+  \code{nistFunction} & Funktion im NIST CSF \todo{Version} & Einordnung \\
+  \code{nistCategory} & Kategorie im NIST CSF \todo{Version} & Einordnung \\
+  \code{nist2Function} & Funktion im NIST CSF 2.0 & Einordnung \\
+  \code{nist2Category} & Kategorie im NIST CSF 2.0 & Einordnung \\
+  \code{nistSecurityDomain} & Sicherheitsdomäne nach NIST \todo{prüfen} & Einordnung \\
+  \code{methodCategory} & \todo{Bedeutung klären} & Einordnung \\
+  \code{methodSubCategory} & \todo{Bedeutung klären} & Einordnung \\
+  \code{source} & Herkunft des Risikos \todo{prüfen} & Einordnung \\
+  \midrule
+  % Bewertung
+  \code{analysisMode} & Art der Bewertung \todo{Werte prüfen} & Bewertung \\
+  \code{analysisQualProbability} & Wahrscheinlichkeit, qualitativ & Bewertung \\
+  \code{analysisQualImpact} & Auswirkung, qualitativ & Bewertung \\
+  \code{analysisEffectOn\allowbreak Confidentiality} & Auswirkung auf die Vertraulichkeit & Bewertung \\
+  \code{analysisEffectOnIntegrity} & Auswirkung auf die Integrität & Bewertung \\
+  \code{analysisEffectOn\allowbreak Availability} & Auswirkung auf die Verfügbarkeit & Bewertung \\
+  \code{analysisEffectOnPrivacy} & Auswirkung auf den Datenschutz & Bewertung \\
+  \code{analysisSpeedOfOnsetSpan} & Zeit bis zum Eintritt der Auswirkung \todo{prüfen} & Bewertung \\
+  \code{analysisLossEvent\allowbreak Frequency} & Häufigkeit von Schadensereignissen & Bewertung \\
+  \code{analysisConfidentialityLoss} & Schaden bei Verlust der Vertraulichkeit & Bewertung \\
+  \code{analysisIntegrityLoss} & Schaden bei Verlust der Integrität & Bewertung \\
+  \code{analysisAvailabilityLoss} & Schaden bei Verlust der Verfügbarkeit & Bewertung \\
+  \code{analysisPrivacyLoss} & Schaden bei Verletzung des Datenschutzes & Bewertung \\
+  \code{analysisResultQuant\allowbreak AveragePerLossEvent} & Mittlerer Schaden je Schadensereignis & Bewertung \\
+  \code{analysisExpectedLoss} & Erwarteter Schaden & Bewertung \\
+  \code{analysisRiskRank} & Rang des Risikos (1 bis 7) & Bewertung \\
+  \code{analysisSemiQuantPriority} & Priorität, semiquantitativ (1 bis 9) & Bewertung \\
+  \code{analysisSemiQuant\allowbreak RiskLevel} & Risikostufe, semiquantitativ (niedrig bis hoch) & Bewertung \\
+  \code{analysisQuantRiskPriority} & Priorität, quantitativ (1 bis 9) & Bewertung \\
+  \code{analysisQuantRiskLevel} & Risikostufe, quantitativ (niedrig bis hoch) & Bewertung \\
+  \code{inherentProbability} & Wahrscheinlichkeit vor der Behandlung & Bewertung \\
+  \code{inherentTotalLoss} & Gesamtschaden vor der Behandlung & Bewertung \\
+  \code{importedInherentLoss} & Importierter Schaden vor der Behandlung \todo{prüfen} & Bewertung \\
+  \code{expectedProbability} & Erwartete Wahrscheinlichkeit nach der Behandlung & Bewertung \\
+  \code{expectedImpact} & Erwartete Auswirkung nach der Behandlung & Bewertung \\
+  \midrule
+  % Behandlung (Risk Responses, je Risiko zusammengefasst)
+  \code{responses\_n} & Anzahl der Risk Responses & Behandlung \\
+  \code{type\_mode} & Häufigste Art der Response & Behandlung \\
+  \code{controlCategory\_mode} & Häufigste Kontrollkategorie der Responses & Behandlung \\
+  \code{effectiveness\_max}, \code{effectiveness\_mean} & Höchste und mittlere Wirksamkeit der Responses & Behandlung \\
+  \code{completeness\_max}, \code{completeness\_mean} & Höchster und mittlerer Umsetzungsgrad der Responses \todo{prüfen} & Behandlung \\
+  \midrule
+  % Regulatorische Relevanz
+  \code{kritisImpact} & Auswirkung auf kritische Anlagen (niedrig bis hoch) & Regulatorische Relevanz \\
+  \code{kritisRelevancyDecision} & Begründung der Einstufung als kritisch (Freitext) & Regulatorische Relevanz \\
+  \code{ciKritis} & \todo{Bedeutung klären} & Regulatorische Relevanz \\
+  \code{cipauRelevancyDecision} & \todo{Bedeutung klären} (Freitext) & Regulatorische Relevanz \\
+  \code{ciCipau} & \todo{Bedeutung klären} & Regulatorische Relevanz \\
+  \code{isISR}, \code{isCR}, \code{isBR} & \todo{prüfen} & Regulatorische Relevanz \todo{Gruppe prüfen} \\
+  \midrule
+  % Verwaltung (nicht als Attribut verwendet)
+  \code{riskStatus} & Status des Risikos, nur für die Auswahl der Population & Verwaltung \\
+  \code{created} & Datum der Erfassung, nicht verwendet & Verwaltung \\
+  \code{identificationDate} & Datum der Identifikation, nicht verwendet & Verwaltung \\
+\end{longtable}
+}
