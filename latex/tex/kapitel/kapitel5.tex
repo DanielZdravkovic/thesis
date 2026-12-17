@@ -54,7 +54,7 @@ Dieser Abschnitt zeigt, welche Attribute der Selektor \code{grande} für wichtig
 
 \subsection{Vorgehen}
 
-In jedem Durchgang berechnet der Selektor \code{grande} nur auf den Trainingsrisiken ein Gewicht für jedes der 57 Attribute.
+In jedem Durchgang berechnet der Selektor \code{grande} auf den Trainingsrisiken ein Gewicht für jedes der 57 Attribute.
 Dazu wird die Permutation Importance verwendet, die angibt, wie stark die AUC eines GRANDE-Modells sinkt, wenn die Werte eines Attributs vertauscht werden.
 Für jede Kontrollfamilie wird ein eigenes Modell trainiert, und die Wichtigkeiten werden über die Familien gemittelt.
 Negative Werte werden auf 0 gesetzt und das größte Gewicht auf 1 normiert.
